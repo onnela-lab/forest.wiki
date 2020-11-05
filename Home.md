@@ -6,9 +6,11 @@ forest is the ...package by .... Subpackages...trees...
 
 For documentation of the trees, see:
 - Jasmine 
-    - Location data imputation and mobility summary statistics (input: GPS data)
+    - Location data imputation and mobility summary statistics
+    - Input: GPS data
 - Willow
-    - Call log and text log summary statistics (input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]]))
+    - Call log and text log summary statistics 
+    - Input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]])
 - Poplar 
     - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
 
