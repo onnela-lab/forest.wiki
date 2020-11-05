@@ -13,6 +13,9 @@ For documentation of the trees, see:
     - Input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]])
 - Poplar 
     - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
+        - [[Poplar overview]]
+        - [[Poplar example code]]
+
 
 # Information for contributors
 
