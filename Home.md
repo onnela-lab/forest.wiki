@@ -1,8 +1,42 @@
 Welcome to the forest wiki!
 
-This will be the contents
+forest is the ...package by .... Subpackages...trees...
 
-Documentation per tree:
-- Jasmine (GPS/location imputation and summary metrics)
+# Documentation
+
+For documentation of the trees, see:
+- Jasmine 
+Location data imputation and mobility summary statistics (input: GPS data)
 - Willow
-- Poplar (common functions for use by other trees)
+Call log and text log summary statistics (input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]]))
+- Poplar 
+Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
+
+# Information for contributors
+
+Contribute a subpackage (hereafter 'tree') 
+
+## Github
+
+First, create a feature branch for your work:
+*instructions here*
+Push to develop
+*instructions here*
+Push to master
+*instructions here*
+
+## When working on your tree
+
+For maximum happiness of the end users, we would like to point you to [[forest naming conventions | Forest Naming Conventions]]. When analyzing digital phenotyping data, we recommend you to use the [[the logging module|Logging Guidelines]] to record what happens (...and what fails...) during analyses. No worries, we have prepared some code snippets for you to use.
+
+
+## Code review
+
+
+## Tree name
+
+When you've finalized your contribution (hereafter 'tree'), you can decide on a name for your tree. Please keep our [[tree naming conventions and reserved trees|Tree Naming conventions]] in mind.
+
+You may consider various other resources, for example if you:
+* Want to know more about the [Beiwe platform for smartphone data collection, see the Beiwe Wiki](https://github.com/onnela-lab/beiwe/wiki)
+* Want to read our blog and find out about new Forest features *link here*
