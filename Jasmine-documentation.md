@@ -1,6 +1,19 @@
 # Usage and arguments 
 
-## Input
+## Input\
+   - study_folder, string, the path of the study folder.\
+   - output_folder, string, the path of the folder where you want to save results.\
+   - tz_str, string, timezone. Please use "pytz.all_timezones" to check all timezones.\
+   - option, 'daily' or 'hourly' or 'both' (resolution for summary statistics).\
+   - save_traj, bool, True if you want to save the trajectories as a csv file, False if you don't.\
+   - time_start, time_end are starting time and ending time of the window of interest.\
+     time should be a list of integers with format [year, month, day, hour, minute, second].\
+     if time_start is None and time_end is None: then it reads all the available files.\
+     if time_start is None and time_end is given, then it reads all the files before the given time.\
+     if time_start is given and time_end is None, then it reads all the files after the given time.\
+   - beiwe_id: a list of beiwe IDs. If it is set to None, then it is a list of all available beiwe IDs in your study folder.\
+   - parameters: hyperparameters in functions, recommend to set it to none (by default).\
+   - all_memory_dict and all_BV_set are dictionaries from previous run (none if it's the first time).
 
 ## Output
 
