@@ -6,11 +6,14 @@
 
 (1) summary statistics for all specified participants (see [[List of summary statistics]])
     -
+
 (2) a record 
     - Contains start dates and end dates for each participants
     - Is useful for....
+
 (3) all_BV_set
     - This [file type] consists of/is used for...
+
 (4) all_memory_dict
 
 
