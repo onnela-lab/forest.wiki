@@ -7,7 +7,7 @@
 (1) summary statistics for all specified participants (.csv)\
     - time: year, month, day, hour\
     - The unit of time metrics is hour and the unit of distance metrics is kilometer if the option is "daily".\
-    - The unit of time metrics is minute and the unit of distance metrics is kilometer if the option is "daily".\
+    - The unit of time metrics is minute and the unit of distance metrics is meter if the option is "daily".\
     - obs_duration: the duration of observed data, the sum of "obs_day" and "obs_night".\
     - obs_day: the duration of observed data from 8 AM to 8 PM.\
     - obs_night: the duration of observed data from 8 AM to 8 AM next day.\
