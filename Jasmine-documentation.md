@@ -1,6 +1,6 @@
 # Usage and arguments 
 
-## Input\
+## Input
    - study_folder, string, the path of the study folder.
    - output_folder, string, the path of the folder where you want to save results.
    - tz_str, string, timezone. Please use "pytz.all_timezones" to check all timezones.
