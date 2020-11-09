@@ -9,34 +9,34 @@
     - The unit of time metrics is hour and the unit of distance metrics is kilometer if the option is "daily".\
     - The unit of time metrics is minute and the unit of distance metrics is kilometer if the option is "daily".\
     - obs_duration: the duration of observed data, the sum of "obs_day" and "obs_night".\
-    - obs_day: the duration of observed data from 8 AM to 8 PM.
-    - obs_night: the duration of observed data from 8 AM to 8 AM next day.
-    - pause_time: the total duration of pauses.
-    - flight_time: the total duration of flights.
-    - home_time: time spent at home.
-    - max_dist_home: the maximum distance from home.
-    - dist_traveled: the distance traveled.
-    - av_flight_length: average flight length.
-    - sd_flight_length: the standard deviation of all flight lengths.
-    - av_flight_duration: average flight duration.
-    - sd_flight_duration: the standard deviation of all flight durations.
-    - radius: average radius that a person travels from their center over the course of a day. A person's centroid is determined by averaging the latitude and longitude coordinates for each place visited over the course of a day, with weights proportional to the amount of time spent in the location. Next, the radius of gyration is calculated using a weighted average of the distance between each place and the centroid, where weights are measured in the same way.
-    - diameter: largest distance between any two places that a person visited in a day.
-    - num_sig_places: number of significant visited at any point over the course of a day.
-    - entropy: entropy measure based on the proportion of time spent at significant locations over the course of a day.
+    - obs_day: the duration of observed data from 8 AM to 8 PM.\
+    - obs_night: the duration of observed data from 8 AM to 8 AM next day.\
+    - pause_time: the total duration of pauses.\
+    - flight_time: the total duration of flights.\
+    - home_time: time spent at home.\
+    - max_dist_home: the maximum distance from home.\
+    - dist_traveled: the distance traveled.\
+    - av_flight_length: average flight length.\
+    - sd_flight_length: the standard deviation of all flight lengths.\
+    - av_flight_duration: average flight duration.\
+    - sd_flight_duration: the standard deviation of all flight durations.\
+    - radius: average radius that a person travels from their center over the course of a day. A person's centroid is determined by averaging the latitude and longitude coordinates for each place visited over the course of a day, with weights proportional to the amount of time spent in the location. Next, the radius of gyration is calculated using a weighted average of the distance between each place and the centroid, where weights are measured in the same way.\
+    - diameter: largest distance between any two places that a person visited in a day.\
+    - num_sig_places: number of significant visited at any point over the course of a day.\
+    - entropy: entropy measure based on the proportion of time spent at significant locations over the course of a day.\
 
-(2) imputed trajectories (.csv)
-   Complete trajectories in terms of timestamp, latitude and longitude. By default, it is set to FALSE.
+(2) imputed trajectories (.csv)\
+   Complete trajectories in terms of timestamp, latitude and longitude. By default, it is set to FALSE.\
 
-(3) a record (.csv)
-    - Contains start date/time and end date/time for each participant.
-    - Is useful for tracking whose data during which time range have been processed, especially for the online algorithm.
+(3) a record (.csv)\
+    - Contains start date/time and end date/time for each participant.\
+    - Is useful for tracking whose data during which time range have been processed, especially for the online algorithm.\
 
-(4) all_BV_set (.pkl)
-    - It is a dictionary, with key as user ID and value as an numpy array with size [the number of basis vectors, 6], with each column representing [start_timestamp, start_latitude, start_longitude, end_timestamp, end_latitude, end_longitude]. If it is your first time run the code, it is set to NULL by default. If you want to continue your analysis from here in the future, all_BV_set is expected to be an input in your new analysis and it will be updated in that run. The size of the file should be fixed overtime.
+(4) all_BV_set (.pkl)\
+    - It is a dictionary, with key as user ID and value as an numpy array with size [the number of basis vectors, 6], with each column representing [start_timestamp, start_latitude, start_longitude, end_timestamp, end_latitude, end_longitude]. If it is your first time run the code, it is set to NULL by default. If you want to continue your analysis from here in the future, all_BV_set is expected to be an input in your new analysis and it will be updated in that run. The size of the file should be fixed overtime.\
 
-(5) all_memory_dict (.pkl)
-    - It is also a dictionary, with key as user ID and value as an numpy array which contains other parameters for the user. If it is your first time run the code, it is set to NULL by default. If you want to continue your analysis from here in the future, all_memory_dict is expected to be an input in your new analysis and it will be updated in that run. The size of the file should be fixed overtime.
+(5) all_memory_dict (.pkl)\
+    - It is also a dictionary, with key as user ID and value as an numpy array which contains other parameters for the user. If it is your first time run the code, it is set to NULL by default. If you want to continue your analysis from here in the future, all_memory_dict is expected to be an input in your new analysis and it will be updated in that run. The size of the file should be fixed overtime.\
 
 
 # List of summary statistics
