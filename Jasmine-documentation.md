@@ -27,7 +27,7 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 
 ## Output
 
-(1) summary statistics for all specified participants (.csv), see [[here | List of summary statistics]]
+(1) summary statistics for all specified participants (.csv), see [[here | #List-of-summary-statistics]]
 
 (2) imputed trajectories (.csv)\
    Complete trajectories in terms of timestamp, latitude and longitude. By default, it is set to FALSE.
