@@ -14,6 +14,9 @@ For documentation of the trees, see:
 - Poplar: [[overview here | Poplar overview]] and [[example code here || Poplar example code]]
     - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
 
+# Expected input data
+
+Explain how typical Beiwe data looks (study > participant > data_stream; sensors in on and off cycles, etc.). Mention that the methods are potentially useful for data generated differently too, but that that may require changes to the code.
 
 # Information for contributors
 
