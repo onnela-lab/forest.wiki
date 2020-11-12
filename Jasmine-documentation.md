@@ -1,42 +1,33 @@
 # Usage and arguments 
 
 ## Input
-   - study_folder, string, the path of the study folder.
-   - output_folder, string, the path of the folder where you want to save results.
-   - tz_str, string, timezone. Please use "pytz.all_timezones" to check all timezones.
-   - option, 'daily' or 'hourly' or 'both' (resolution for summary statistics).
-   - save_traj, bool, True if you want to save the trajectories as a csv file, False if you don't.
-   - time_start, time_end are starting time and ending time of the window of interest.
-     time should be a list of integers with format [year, month, day, hour, minute, second].
+
+When using jasmine, you should specify:
+   - study_folder, string, the path of the study folder. The study folder should contain for individual participants with a folder 'gps' inside
+   - output_folder, string, the path of the folder where you want to save results
+
+Furthermore, if you want to use jasmine for some participants only or for some time only, you can specify:
+   - beiwe_id: a list of beiwe IDs. If it is set to None, then it is a list of all available beiwe IDs in your study folder.
+   - time_start, time_end are starting time and ending time of the window of interest (default: ...).
+     time should be a list of integers with format [year, month, day, hour, minute, second] (default: None).
      if time_start is None and time_end is None: then it reads all the available files.
      if time_start is None and time_end is given, then it reads all the files before the given time.
-     if time_start is given and time_end is None, then it reads all the files after the given time.
-   - beiwe_id: a list of beiwe IDs. If it is set to None, then it is a list of all available beiwe IDs in your study folder.
-   - parameters: hyperparameters in functions, recommend to set it to none (by default).
+     if time_start is given and time_end is None, then it reads all the files after the given time. 
+
+In addition, the main function takes four arguments that provide further flexibility:  
+   - tz_str, string, timezone. Please use "pytz.all_timezones" to check all timezones (default: ...). The tz_str is used for
+   - option, 'daily' or 'hourly' or 'both' for the temporal resolution for summary statistics (default: ...).
+   - save_traj, bool, True if you want to save the trajectories as a csv file, False if you don't (default: ...).
    - all_memory_dict and all_BV_set are dictionaries from previous run (none if it's the first time).
+
+Furthermore, you can specify parameters that change the assumptions of the imputation and summary statistics:
+    - p
+    - k
+    - ...
 
 ## Output
 
-(1) summary statistics for all specified participants (.csv)\
-    - time: year, month, day, hour\
-    - The unit of time metrics is hour and the unit of distance metrics is kilometer if the option is "daily".\
-    - The unit of time metrics is minute and the unit of distance metrics is meter if the option is "hourly".\
-    - obs_duration: the duration of observed data, the sum of "obs_day" and "obs_night".\
-    - obs_day: the duration of observed data from 8 AM to 8 PM.\
-    - obs_night: the duration of observed data from 8 AM to 8 AM next day.\
-    - pause_time: the total duration of pauses.\
-    - flight_time: the total duration of flights.\
-    - home_time: time spent at home.\
-    - max_dist_home: the maximum distance from home.\
-    - dist_traveled: the distance traveled.\
-    - av_flight_length: average flight length.\
-    - sd_flight_length: the standard deviation of all flight lengths.\
-    - av_flight_duration: average flight duration.\
-    - sd_flight_duration: the standard deviation of all flight durations.\
-    - radius: average radius that a person travels from their center over the course of a day. A person's centroid is determined by averaging the latitude and longitude coordinates for each place visited over the course of a day, with weights proportional to the amount of time spent in the location. Next, the radius of gyration is calculated using a weighted average of the distance between each place and the centroid, where weights are measured in the same way.\
-    - diameter: largest distance between any two places that a person visited in a day.\
-    - num_sig_places: number of significant visited at any point over the course of a day.\
-    - entropy: entropy measure based on the proportion of time spent at significant locations over the course of a day.
+(1) summary statistics for all specified participants (.csv), see [[here | List of summary statistics]]
 
 (2) imputed trajectories (.csv)\
    Complete trajectories in terms of timestamp, latitude and longitude. By default, it is set to FALSE.
@@ -74,3 +65,5 @@ The summary statistics that are generated are listed below:
 |     Minutes of GPS data missing               |      Float        |     Number of minutes of GPS data missing over the course of a   day (in …)                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                      |   |
 |     Physical circadian rhythm                 |         Not Available     |     A continuous measurement of routine in the interval [0,1]   that scores a day with 0 if there was a complete break from routine and 1 if   the person followed the exact same routine as have in every other day of   follow up (in …)    |     For a detailed description of how this measure is   calculated, see Canzian and Musolesi's 2015 paper in the Proceedings of the   2015 ACM International Joint Conference on Pervasive and Ubiquitous   Computing, titled "Trajectories of depression: unobtrusive monitoring of   depressive states by means of smartphone mobility traces analysis."   Their procedure was followed using 30-min increments as a bin size.     |   |
 |     Physical circadian rhythm stratified      |     Not Available         |     A continuous measurement of routine in the interval [0,1]   that scores a day with 0 if there was a complete break from routine and 1 if   the person followed the exact same routine as have in every other day of   follow up (in …)    |     Calculated in the same way as Physical circadian rhythm,   except the procedure is repeated separately for weekends and weekdays.                                                                                                                                                                                                                                                                                                |   |
+
+
