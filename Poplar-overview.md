@@ -1,5 +1,25 @@
+## Poplar  
 ___
-#### Table of Contents
+
+### Author:  
+
+### Last Update Date:  
+
+### Executive Summary:  
+
+## Usage:  
+Universal information about raw data stream structures, constants, and data cleaning procedures for all Beiwe data. Includes legacy code and its dependencies. 
+
+## Data:   
+Methods can be used on all data streams.
+
+## Installation Instruction: 
+`from forest import poplar`
+
+
+
+___
+## Functions
 1.  [`poplar.raw`](#raw)  
 2.  [`poplar.constants`](#constants)
 3.  [`poplar.functions`](#functions)
@@ -73,4 +93,9 @@ The `legacy` directory contains untested modules that may or may not be essentia
 ___
 ## 6. Maintenance Notes <a name="maintenance"/>
 
-Maintenance notes are in progress!
+Maintenance notes are in progress!  
+
+## References  
+
+## Contact information for questions: 
+[Email the Onnela Lab](onnela.lab@gmail.com)
