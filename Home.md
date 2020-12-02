@@ -8,10 +8,10 @@ For documentation of the trees, see:
 - Jasmine: [[documentation here | Jasmine documentation]]
     - Location data imputation and mobility summary statistics
     - Input: GPS data
-- Willow
+- Willow: [[documentation here | Willow documentation]]
     - Call log and text log summary statistics 
     - Input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]])
-- Poplar: [[overview here |Poplar overview]] and [[example code here ||Poplar example code]]
+- Poplar: [[documentation here |Poplar overview]] and [[example code here ||Poplar example code]]
     - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
 
 # Expected input data
