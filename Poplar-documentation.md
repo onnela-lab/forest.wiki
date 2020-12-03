@@ -1,6 +1,3 @@
-## Poplar  
-___
-
 ### Author:  
 
 ### Last Update Date:  
