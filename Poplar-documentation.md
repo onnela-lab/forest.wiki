@@ -12,9 +12,6 @@ Methods can be used on all data streams.
 
 ## Installation Instruction: 
 `from forest import poplar`
-
-
-
 ___
 ## Functions
 1.  [`poplar.raw`](#raw)  
