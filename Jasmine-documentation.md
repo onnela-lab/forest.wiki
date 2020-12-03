@@ -4,12 +4,11 @@
 
 ### Executive Summary:  
 
-# Usage
+## Usage
 Jasmine provides a forest implementation of GPS trajectory imputation as well as hourly and daily summarization.  
 
-#  Arguments 
-
-## Input
+# Data
+### Input
 
 When using jasmine, you should specify:
    - study_folder, string, the path of the study folder. The study folder should contain for individual participants with a folder 'gps' inside
@@ -34,7 +33,7 @@ Furthermore, you can specify parameters that change the assumptions of the imput
     - k
     - ...
 
-## Output
+### Output
 
 (1) summary statistics for all specified participants (.csv), see [[here | ##List-of-summary-statistics]]
 
