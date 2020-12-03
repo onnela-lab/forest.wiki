@@ -57,10 +57,16 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 
 ##  Functions 
 `data2mobmat.py`
-- ``
-- ``
-- ``
-- ``
+- `unique`:
+- `cartesian`:
+- `great_circle_dist`:
+- `shortest_dist_to_great_circle`:
+- `pairwise_great_circle_dist`:
+- `collapse_data`:
+- `ExistKnot`:
+- `ExtractFlights`:
+- `GPS2MobMat`:
+- `InferMobMat`:
 
 `mobmat2traj.py`
 
