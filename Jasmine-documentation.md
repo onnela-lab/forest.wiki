@@ -81,37 +81,49 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 - `Imp2traj`:
 
 `simulate_gps_data.py`
--`gen_basic_traj`:
--`gen_basic_pause`:
--`gen_route_traj`:
--`gtraj_with_regular_visits`:
--`gtraj_with_one_visit`:
--`gtraj_random`:
--`gen_all_traj`:
--`remove_data`:
--`prepare_data`:
--`impute2second`:
--`int2str`:
--`sim_GPS_data`:
+- `gen_basic_traj`:
+- `gen_basic_pause`:
+- `gen_route_traj`:
+- `gtraj_with_regular_visits`:
+- `gtraj_with_one_visit`:
+- `gtraj_random`:
+- `gen_all_traj`:
+- `remove_data`:
+- `prepare_data`:
+- `impute2second`:
+- `int2str`:
+- `sim_GPS_data`:
 
 `sogp_gps.py`
--``:
--``:
--``:
--``:
--``:
--``:
--``:
--``:
+- `K0`:
+- `update_K`:
+- `update_k`:
+- `update_e_hat`:
+- `update_gamma`:
+- `update_q`:
+- `update_s_hat`:
+- `update_eta`:
+- `update_alpha_hat`:
+- `update_c_hat`:
+- `update_s`:
+- `update_alpha`:
+- `update_c`:
+- `update_Q`:
+- `update_alpha_vec`:
+- `update_c_mat`:
+- ``:
+- ``:
+- ``:
+- ``:
 
 `traj2stats.py`
--``:
--``:
--``:
--``:
--``:
--``:
--``:
+- ``:
+- ``:
+- ``:
+- ``:
+- ``:
+- ``:
+- ``:
 
 
 # List of summary statistics
