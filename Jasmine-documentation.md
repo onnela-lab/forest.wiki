@@ -57,10 +57,19 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 
 ##  Functions 
 `data2mobmat.py`
+- ``
+- ``
+- ``
+- ``
+
 `mobmat2traj.py`
+
 `simulate_gps_data.py`
+
 `sogp_gps.py`
+
 `traj2stats.py`
+
 
 # List of summary statistics
 
