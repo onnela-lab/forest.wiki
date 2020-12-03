@@ -55,6 +55,12 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 (5) all_memory_dict (.pkl)\
     - It is also a dictionary, with key as user ID and value as an numpy array which contains other parameters for the user. If it is your first time run the code, it is set to NULL by default. If you want to continue your analysis from here in the future, all_memory_dict is expected to be an input in your new analysis and it will be updated in that run. The size of the file should be fixed overtime.
 
+##  Functions 
+`data2mobmat.py`
+`mobmat2traj.py`
+`simulate_gps_data.py`
+`sogp_gps.py`
+`traj2stats.py`
 
 # List of summary statistics
 
