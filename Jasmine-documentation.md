@@ -16,22 +16,22 @@ For instructions on how to install forest, please visit [here](https://github.co
 ### Input
 
 When using jasmine, you should specify:
-   - study_folder, string, the path of the study folder. The study folder should contain for individual participants with a folder 'gps' inside
-   - output_folder, string, the path of the folder where you want to save results
+   - `study_folder`, string, the path of the study folder. The study folder should contain for individual participants with a folder `gps` inside
+   - `output_folder`, string, the path of the folder where you want to save results
 
 Furthermore, if you want to use jasmine for some participants only or for some time only, you can specify:
-   - beiwe_id: a list of beiwe IDs. If it is set to None, then it is a list of all available beiwe IDs in your study folder.
-   - time_start, time_end are starting time and ending time of the window of interest (default: ...).
+   - `beiwe_id`: a list of beiwe IDs. If it is set to None, then it is a list of all available beiwe IDs in your study folder.
+   - `time_start`, `time_end` are starting time and ending time of the window of interest (default: ...).
      time should be a list of integers with format [year, month, day, hour, minute, second] (default: None).
-     if time_start is None and time_end is None: then it reads all the available files.
-     if time_start is None and time_end is given, then it reads all the files before the given time.
-     if time_start is given and time_end is None, then it reads all the files after the given time. 
+     if `time_start` is None and `time_end` is None: then it reads all the available files.
+     if `time_start` is None and `time_end` is given, then it reads all the files before the given time.
+     if `time_start` is given and `time_end` is None, then it reads all the files after the given time. 
 
 In addition, the main function takes four arguments that provide further flexibility:  
-   - tz_str, string, timezone. Please use "pytz.all_timezones" to check all timezones (default: ...). The tz_str is used for
+   - `tz_str`, string, timezone. Please use "`pytz.all_timezones`" to check all timezones (default: ...). The tz_str is used for
    - option, 'daily' or 'hourly' or 'both' for the temporal resolution for summary statistics (default: ...).
-   - save_traj, bool, True if you want to save the trajectories as a csv file, False if you don't (default: ...).
-   - all_memory_dict and all_BV_set are dictionaries from previous run (none if it's the first time).
+   - `save_traj`, bool, True if you want to save the trajectories as a csv file, False if you don't (default: ...).
+   - `all_memory_dict` and `all_BV_set` are dictionaries from previous run (none if it's the first time).
 
 Furthermore, you can specify parameters that change the assumptions of the imputation and summary statistics:
     - p
