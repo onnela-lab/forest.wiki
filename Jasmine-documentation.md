@@ -7,7 +7,7 @@
 ## Usage
 Jasmine provides a forest implementation of GPS trajectory imputation as well as hourly and daily summarization.  
 
-# Data
+## Data
 ### Input
 
 When using jasmine, you should specify:
