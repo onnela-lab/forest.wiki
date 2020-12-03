@@ -111,19 +111,15 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 - `update_Q`:
 - `update_alpha_vec`:
 - `update_c_mat`:
-- ``:
-- ``:
-- ``:
-- ``:
+- `update_q_mat`:
+- `update_s_mat`:
+- `SOGP`:
+- `BV_select`:
 
 `traj2stats.py`
-- ``:
-- ``:
-- ``:
-- ``:
-- ``:
-- ``:
-- ``:
+- `gps_summaries`:
+- `gps_quality_check`:
+- `gps_stats_main`:
 
 
 # List of summary statistics
