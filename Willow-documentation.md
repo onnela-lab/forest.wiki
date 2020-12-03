@@ -12,7 +12,6 @@ Methods can be used the calls and texts data streams, which are collected on And
 
 ## Installation Instruction: 
 `from forest import willow`
-`from forest.willow.log_stats import log_stats_main`
 
 ___
 ## Functions
