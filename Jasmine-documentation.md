@@ -69,12 +69,49 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 - `InferMobMat`:
 
 `mobmat2traj.py`
+- `num_sig_places`:
+- `locate_home`:
+- `K1`:
+- `I_flight`:
+- `adjust_direction`:
+- `multiplier`:
+- `checkbound`:
+- `create_tables`:
+- `ImputeGPS`:
+- `Imp2traj`:
 
 `simulate_gps_data.py`
+-`gen_basic_traj`:
+-`gen_basic_pause`:
+-`gen_route_traj`:
+-`gtraj_with_regular_visits`:
+-`gtraj_with_one_visit`:
+-`gtraj_random`:
+-`gen_all_traj`:
+-`remove_data`:
+-`prepare_data`:
+-`impute2second`:
+-`int2str`:
+-`sim_GPS_data`:
 
 `sogp_gps.py`
+-``:
+-``:
+-``:
+-``:
+-``:
+-``:
+-``:
+-``:
 
 `traj2stats.py`
+-``:
+-``:
+-``:
+-``:
+-``:
+-``:
+-``:
 
 
 # List of summary statistics
