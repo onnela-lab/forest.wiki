@@ -18,7 +18,7 @@ ___
 
 ## `willow.log_stats` <a name="raw"/>  
 
-* **`willow.log_stats.log_stats_main`**: Generates csv of summary statistics (see table below) for each Beiwe user 
+* **`willow.log_stats.log_stats_main`**: Generates csv of summary statistics (see table below) for each Beiwe user (Android phones only).
 
 ## Summary statistics <a name="summary_tbl">
 
