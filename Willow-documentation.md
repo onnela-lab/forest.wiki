@@ -1,6 +1,27 @@
+### Author:  Greyson Liu
 
+### Last Update Date:  
 
-# Summary statistics
+### Executive Summary:  
+
+## Usage:  
+Create summaries of calls and texts data from the Beiwe app. 
+
+## Data:   
+Methods can be used the calls and texts data streams, which are collected on Android phones only.
+
+## Installation Instruction: 
+`from forest import willow`
+`from forest.willow.log_stats import log_stats_main`
+
+___
+## Functions
+
+## `willow.log_stats` <a name="raw"/>  
+
+* **`willow.log_stats.log_stats_main`**: Generates csv of summary statistics (see table below) for each Beiwe user 
+
+## Summary statistics <a name="summary_tbl">
 
 
 |     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
@@ -21,3 +42,9 @@
 |     Call in-degree                    	|              	|     The total number of unique calls received by the subject.                                               	|
 |     Call reciprocity                  	|              	|     The total number of times a call is received or sent to a   unique person and day without response.     	|
 |     Call responsiveness               	|              	|     The mean time before initiating a call after receiving a   call.                                        	|
+
+
+## References  
+
+## Contact information for questions: 
+[Email the Onnela Lab](onnela.lab@gmail.com)
