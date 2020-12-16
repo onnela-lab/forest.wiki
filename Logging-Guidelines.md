@@ -140,6 +140,7 @@ Both of these will help keep the code more maintainable, separate out the handli
 Instead of doing this:
 
 ```
+# Don't do this
 try:
 
     # Do a whole bunch of stuff
