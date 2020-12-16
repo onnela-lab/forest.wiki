@@ -129,6 +129,111 @@ def f(x):
         logger.debug(str(exc_value).replace(",", ""))
     return(y)
 ```
+
+Guidelines for throwing errors / try except clauses
+•	Define your own Exception classes for expected errors
+•	Try to minimize the amount of code inside the try block
+Both of these will help keep the code more maintainable, separate out the handling of expected and unexpected error cases, and allow for more precise logging behavior.
+
+Instead of doing this:
+# Don't do this
+```
+try:
+
+    # Do a whole bunch of stuff
+
+except:
+
+    # Log that something went wrong
+```
+
+Python allows you create custom Exception classes, with which you can be more precise with your try/except blocks:
+```
+class FileNotFound(Exception): pass
+
+class InvalidDataFormat(Exception): pass
+
+
+try:
+
+    # Do a whole bunch of stuff
+
+except FileNotFound:
+
+    # Skip this analysis
+
+except InvalidDataFormat:
+
+    # Try to fix data
+
+except Exception as e:
+
+    # Note: You generally shouldn't use bare except clauses unless you
+
+    #       truly want to catch all exceptions and prevent that from
+
+    #       stopping execution. Instead, if you need to log something,
+
+    #       you can do it this way where you re-raise the exception.
+
+    logging.error()
+
+    raise e
+```
+
+It's also better to minimize what's inside of a try whenever possible; otherwise you'll end up in situations where your try catches a legitimate error in your code that really should break execution. For example, here's a contrived way you could miss a potential error in the code:
+
+```
+def get_data():
+
+    if some_condition:
+
+        raise InvalidDataFormat
+
+    return {"distance": distance}
+
+
+
+# Don't do this
+
+try:
+
+    data = get_data()
+
+    value = data["distence"]
+
+    # More lines of code
+
+except:
+
+    value = 0
+
+
+
+# Do this instead
+
+try:
+
+    data = get_data()
+
+except InvalidDataFormat:
+
+    data = {"distance": 0}
+
+value = data["distence"]
+
+# More lines of code
+```
+
+1.	By only caching `InvalidDataFormat` exception, if a different exception were to occur (or if someone else built additional exception types into `get_data`), you would know immediately that you need to modify your code to account for this
+2.	By minimizing the size of the try block to the smallest possible, you notice that there is a typo ("distence") that would have caused a silent bug in your original code.
+So, in summary:
+•	Define your own Exception classes for expected errors
+•	Try to minimize the amount of code inside the try block
+Both of these will help keep the code more maintainable, separate out the handling of expected and unexpected error cases, and allow for more precise logging behavior.
+
+
+
 ___
 ## 5.  Log levels<a name="levels"/>
 
