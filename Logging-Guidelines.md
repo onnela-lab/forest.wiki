@@ -130,13 +130,15 @@ def f(x):
     return(y)
 ```
 
+### Advice from Alvin for try except errors
+
 Guidelines for throwing errors / try except clauses
 •	Define your own Exception classes for expected errors
 •	Try to minimize the amount of code inside the try block
 Both of these will help keep the code more maintainable, separate out the handling of expected and unexpected error cases, and allow for more precise logging behavior.
 
 Instead of doing this:
-# Don't do this
+
 ```
 try:
 
