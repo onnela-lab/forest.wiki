@@ -22,6 +22,10 @@ Explain how typical Beiwe data looks (study > participant > data_stream; sensors
 
 Contribute a subpackage (hereafter 'tree') 
 
+- [[forest naming conventions | Forest Naming Conventions]]
+- [[try / except catches: best practices | Try Except Catches]]
+- [[the logging module|Logging Guidelines]] 
+
 ## Github
 
 First, create a feature branch for your work:
@@ -34,6 +38,8 @@ Push to master
 ## When working on your tree
 
 For maximum happiness of the end users, we would like to point you to [[forest naming conventions | Forest Naming Conventions]]. When analyzing digital phenotyping data, we recommend you to use the [[the logging module|Logging Guidelines]] to record what happens (...and what fails...) during analyses. No worries, we have prepared some code snippets for you to use.
+
+
 
 
 ## Code review
