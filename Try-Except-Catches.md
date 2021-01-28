@@ -1,0 +1,2 @@
+@Patrick, thanks for your presentation just now. That was a very clear explanation of the try / except best practices!
+Can you add the examples below here (and remove this message of me to you?). In case it's useful 
