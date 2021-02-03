@@ -2,6 +2,23 @@ Welcome to the forest wiki!
 
 forest is the ...package by .... Subpackages...trees...
 
+_
+## Table of Contents
+1.  [Documentation](#doc)
+2.  [Expected input data](#eip)
+3.  [Output & available summary statistics]
+	* [GPS]
+	* [Call & text logs]
+	* [Surveys]
+	* [Based on multiple data streams]
+4.  [Information for contributors]
+	* [GitHub]
+	* [When working on your tree]
+	* [Code review]
+	* [Tree name]
+
+
+
 # Documentation
 
 For documentation of the trees, see:
@@ -17,6 +34,17 @@ For documentation of the trees, see:
 # Expected input data
 
 Explain how typical Beiwe data looks (study > participant > data_stream; sensors in on and off cycles, etc.). Mention that the methods are potentially useful for data generated differently too, but that that may require changes to the code.
+
+# Output & available summary statistics
+
+## GPS
+
+## Call & text logs]
+
+## Surveys
+
+## Based on multiple data streams
+
 
 # Information for contributors
 
