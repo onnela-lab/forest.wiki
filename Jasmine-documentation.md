@@ -57,28 +57,32 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 
 ##  Description of functions in package: 
 `data2mobmat.py`
+This file contains the functions to convert....
+
+
+- Its main function is `GPS2MobMat` which calls the required functions in the right order (see [[Link to paper | doi....]] for details on the algorithm
+- It contains various functions to calculate distance on the globe: `cartesian`, `shortest_dist_to_great_circle`, `great_circle_dist` and `pairwise_great_circle_dist`
+- (here a rough description of the rest)
 - `unique`:
-- `cartesian`:
-- `great_circle_dist`:
-- `shortest_dist_to_great_circle`:
-- `pairwise_great_circle_dist`:
+
 - `collapse_data`:
 - `ExistKnot`:
 - `ExtractFlights`:
-- `GPS2MobMat`:
+- :
 - `InferMobMat`:
 
 `mobmat2traj.py`
-- `num_sig_places`:
-- `locate_home`:
+This file imputes location for all time windows with missing data, based on past mobility of a participant
+
+- Its main functions are `ImputeGPS` (for ...) and `Imp2traj` (for ...)
+- It contains various helper functions:
+- It contains two functions that are also used for generating summary statistics: `num_sig_places` (identify number of locations where participant spends x consecutive minutes, and is at least y m away from other locations) and `locate_home` (identify location that a participant spends most time between 9pm and y pm)
 - `K1`:
 - `I_flight`:
 - `adjust_direction`:
 - `multiplier`:
 - `checkbound`:
 - `create_tables`:
-- `ImputeGPS`:
-- `Imp2traj`:
 
 `simulate_gps_data.py`
 - `gen_basic_traj`:
