@@ -33,11 +33,7 @@ In addition, the main function takes four arguments that provide further flexibi
    - `save_traj`, bool, True if you want to save the trajectories as a csv file, False if you don't (default: ...).
    - `all_memory_dict` and `all_BV_set` are dictionaries from previous run (none if it's the first time).
 
-Furthermore, you can specify parameters that change the assumptions of the imputation and summary statistics:
-    - p
-    - k
-    - ...
-
+Furthermore, you can specify parameters that change the assumptions of the imputation and summary statistics.
 ### Output
 
 (1) summary statistics for all specified participants (.csv), see [[here | ##List-of-summary-statistics]]
@@ -57,31 +53,29 @@ Furthermore, you can specify parameters that change the assumptions of the imput
 
 ##  Description of functions in package: 
 `data2mobmat.py`
-This file contains the functions to convert....
-
+This file contains the functions to convert the raw GPS data to a mobility matrix (2d numpy array), where each column represents movement status(flight/pause/undecided), starting latitude, starting longitude, starting timestamp, ending latitude, ending longitude, ending timestamp. This module focuses on summarizing observed data to trajectories but not unobserved period.
 
 - Its main function is `GPS2MobMat` which calls the required functions in the right order (see [[Link to paper | doi....]] for details on the algorithm
 - It contains various functions to calculate distance on the globe: `cartesian`, `shortest_dist_to_great_circle`, `great_circle_dist` and `pairwise_great_circle_dist`
-- In addition, it has a few helper functions `unique` (...)
-
-- `collapse_data`:
-- `ExistKnot`:
-- `ExtractFlights`:
-- :
-- `InferMobMat`:
+- In addition, it has a few helper functions:
+- `unique`: return a list of unique items in a list
+- `collapse_data`: the GPS data is usually sampled at 1 Hz. We collapse the data every 10 seconds and calculate the average to reduce the noise in the raw data.
+- `ExistKnot`: given a matrix with columns [timestamp, latitude, longitude], return if the trajectories depicted by those coordinates can be approximated as a straight line. The parameter $w$ represents the tolerance of deviation. It return 1 if there exists at least one knot in the trajectory and it returns 0 otherwise.  
+- `ExtractFlights`: given a matrix with columns [timestamp, latitude, longitude] in a burst period (when the GPS is on), return a summary of trajectories (2d array) with columns as [movement status, start_timestamp, start_latitude, start_longitude, end_timestamp, end_latitude, end_longitude].
+- `InferMobMat`: tidy up the trajectory matrix (infer undecided pieces, combine flights/pauses.)
 
 `mobmat2traj.py`
-This file imputes location for all time windows with missing data, based on past mobility of a participant
+This file imputes location for all time windows with missing data, based on observed trajectory matrix.
 
 - Its main functions are `ImputeGPS` (for ...) and `Imp2traj` (for ...)
+- It contains two functions that are also used for generating summary statistics: `num_sig_places` (identify number of locations where participant spends x consecutive minutes, and is at least y m away from other locations) and `locate_home` (identify location that a participant spends most time between 9pm and 9 am)
 - It contains various helper functions:
-- It contains two functions that are also used for generating summary statistics: `num_sig_places` (identify number of locations where participant spends x consecutive minutes, and is at least y m away from other locations) and `locate_home` (identify location that a participant spends most time between 9pm and y pm)
-- `K1`:
-- `I_flight`:
-- `adjust_direction`:
-- `multiplier`:
-- `checkbound`:
-- `create_tables`:
+- `K1`: the kernel function returns the similarity between the given triplet and every triplet in the basis vector set.
+- `I_flight`: determine if a flight occurs at the current time and location
+- `adjust_direction`: adjust the direction of the sampled flight if it is not likely to happen in the real world.
+- `multiplier`: return a coefficient to accelerate the imputation process based on the duration of the missing interval.
+- `checkbound`: check if the destination will be out of a reasonable range given the sampled flight
+- `create_tables`: initialize three 2d numpy arrays, one to store observed flights, one to store pauses, and one to store missing intervals.
 
 `simulate_gps_data.py`
 - `gen_basic_traj`:
