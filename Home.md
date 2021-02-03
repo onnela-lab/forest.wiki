@@ -6,7 +6,7 @@ _
 ## Table of Contents
 1.  [Documentation](#doc)
 2.  [Expected input data](#eip)
-3.  [Output & available summary statistics]
+3.  [Output & available summary statistics](#)
 	* [GPS]
 	* [Call & text logs]
 	* [Surveys]
