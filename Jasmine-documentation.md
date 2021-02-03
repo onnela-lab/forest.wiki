@@ -62,8 +62,7 @@ This file contains the functions to convert....
 
 - Its main function is `GPS2MobMat` which calls the required functions in the right order (see [[Link to paper | doi....]] for details on the algorithm
 - It contains various functions to calculate distance on the globe: `cartesian`, `shortest_dist_to_great_circle`, `great_circle_dist` and `pairwise_great_circle_dist`
-- (here a rough description of the rest)
-- `unique`:
+- In addition, it has a few helper functions `unique` (...)
 
 - `collapse_data`:
 - `ExistKnot`:
