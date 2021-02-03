@@ -24,6 +24,7 @@ ___
 	* [Variable Names](#device_names)
 8.  [Packages & Modules](#packages)
 9.  [Functions & Classes](#functions)
+10. [Summary statistics](#summ)
 
 ___
 ## 1. Introduction <a name="intro"/>
