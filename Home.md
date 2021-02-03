@@ -6,20 +6,19 @@ _
 ## Table of Contents
 1.  [Documentation](#doc)
 2.  [Expected input data](#eip)
-3.  [Output & available summary statistics](#)
-	* [GPS](#)
-	* [Call & text logs](#)
-	* [Surveys](#)
-	* [Based on multiple data streams](#)
-4.  [Information for contributors](#)
-	* [GitHub](#)
-	* [When working on your tree](#)
-	* [Code review](#)
-	* [Tree name](#)
+3.  [Output & available summary statistics](#oas)
+	* [GPS](#gps)
+	* [Call & text logs](#ctl)
+	* [Surveys](#sur)
+	* [Based on multiple data streams](#bom)
+4.  [Information for contributors](#ifc)
+	* [GitHub](#git)
+	* [When working on your tree](#wwo)
+	* [Code review](#rev)
+	* [Tree name](#trn)
+5.  [Other resources](#ore)
 
-
-
-# Documentation
+# Documentation <a name="doc"/>
 
 For documentation of the trees, see:
 - Jasmine: [[documentation here | Jasmine documentation]]
@@ -31,22 +30,22 @@ For documentation of the trees, see:
 - Poplar: [[documentation here |Poplar documentation]] and [[example code here |Poplar example code]]
     - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
 
-# Expected input data
+# Expected input data <a name="eip"/>
 
 Explain how typical Beiwe data looks (study > participant > data_stream; sensors in on and off cycles, etc.). Mention that the methods are potentially useful for data generated differently too, but that that may require changes to the code.
 
-# Output & available summary statistics
+# Output & available summary statistics <a name="oas"/>
 
-## GPS
+## GPS <a name="gps"/>
 
-## Call & text logs]
+## Call & text logs] <a name="ctl"/>
 
-## Surveys
+## Surveys <a name="sur"/>
 
-## Based on multiple data streams
+## Based on multiple data streams <a name="bom"/>
 
 
-# Information for contributors
+# Information for contributors <a name="ifc"/>
 
 Contribute a subpackage (hereafter 'tree') 
 
@@ -54,7 +53,7 @@ Contribute a subpackage (hereafter 'tree')
 - [[try / except catches: best practices | Try Except Catches]]
 - [[the logging module|Logging Guidelines]] 
 
-## Github
+## Github <a name="git"/>
 
 First, create a feature branch for your work:
 *instructions here*
@@ -63,21 +62,18 @@ Push to develop
 Push to master
 *instructions here*
 
-## When working on your tree
+## When working on your tree <a name="wwo"/>
 
 For maximum happiness of the end users, we would like to point you to [[forest naming conventions | Forest Naming Conventions]]. When analyzing digital phenotyping data, we recommend you to use the [[the logging module|Logging Guidelines]] to record what happens (...and what fails...) during analyses. No worries, we have prepared some code snippets for you to use.
 
+## Code review <a name="rev"/>
 
 
-
-## Code review
-
-
-## Tree name
+## Tree name <a name="trn"/>
 
 When you've finalized your contribution (hereafter 'tree'), you can decide on a name for your tree. Please keep our [[tree naming conventions and reserved trees|Tree Naming conventions]] in mind.
 
-# Other resources
+# Other resources <a name="ore"/>
 You may consider various other resources, for example if you:
 * Want to know more about the [Beiwe platform for smartphone data collection, see the Beiwe Wiki](https://github.com/onnela-lab/beiwe/wiki)
 * Want to read our blog and find out about new Forest features *link here*
