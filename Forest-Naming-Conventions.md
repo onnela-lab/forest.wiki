@@ -220,3 +220,10 @@ ___
 
 ___
 ## 9. Functions & Classes <a name="functions"/>
+
+___
+## 10. Summary statistics <a name="summ"/>
+
+- snake case
+- descriptive
+- check if it doesn't already exist
