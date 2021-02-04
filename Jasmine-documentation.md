@@ -15,7 +15,7 @@ For instructions on how to install forest, please visit [here](https://github.co
 ## Data
 ### Input
 
-When using jasmine, you should specify:
+When using jasmine, you should call function `gps_stats_main` and specify:
    - `study_folder`, string, the path of the study folder. The study folder should contain for individual participants with a folder `gps` inside
    - `output_folder`, string, the path of the folder where you want to save results
 
@@ -33,7 +33,7 @@ In addition, the main function takes four arguments that provide further flexibi
    - `save_traj`, bool, True if you want to save the trajectories as a csv file, False if you don't (default: ...).
    - `all_memory_dict` and `all_BV_set` are dictionaries from previous run (none if it's the first time).
 
-Furthermore, you can specify parameters that change the assumptions of the imputation and summary statistics.
+Furthermore, you can specify parameters that change the assumptions of the imputation and summary statistics. The parameters are (1) l1: the scale parameter in the abs function in the daily kernel; (2) l2: the scale parameter in the abs function in the weekly kernel; (3) l3: the scale parameter in the geographical kernel if only latitude or longitude is used; (4) g: the scale parameter in the geographical kernel if both latitude and longitude are used; (5) a1: the scale parameter in the sin function in the daily kernel; (6) a2: the scale parameter in the sin function in the weekly kernel; (7) b1: the weight of daily kernel in the final kernel; (8) b2: the weight of weekly kernel in the final kernel; (9) b3: the weight of geographical kernel in the final kernel; (10) d: the number of basis vectors for flights and pauses using latitude/longitude as X in the kernel function. If N is specified here, there will be 4N basis vectors in total; (11) sigma2: the variance parameter in sparse online gaussian process; (12) tol: the tolerance/threshold of the residual to add the current observation to the basis vector set; (13) switch: the number of binary variables we want to generate in fucntion `I_flight`, which controls the difficulty to change the status from flight to pause or from pause to flight; (14) num: If specified as K, we will use top K trajectories in terms of the similarity to the current time and location in fucntion `I_flight`(to avoid the cumulative effect of many low prob trajs); (15) linearity: a scalar that controls the smoothness of a trajectory: a large linearity tends to have a more linear traj from starting point toward destination, a small one tends to have more random directions; (16) method: it should be 'TL', or 'GL' or 'GLC' (corresponding to temporal kernel only, geographical kernel only and combined kernel); (17) itrvl: the window size of moving average,  unit is second; (18) accuracylim: we filter out GPS record with accuracy higher than this threshold.  (19) r: the maximum radius of a pause; (20) w: a threshold for distance, if the distance to the great circle is greater than this threshold, we consider there is a knot; (21) h: a threshold of distance, if the movement between two timestamps is less than h, consider it as a pause and a knot                                                              
 ### Output
 
 (1) summary statistics for all specified participants (.csv), see [[here | ##List-of-summary-statistics]]
@@ -64,9 +64,16 @@ This file contains the functions to convert the raw GPS data to a mobility matri
 - `ExtractFlights`: given a matrix with columns [timestamp, latitude, longitude] in a burst period (when the GPS is on), return a summary of trajectories (2d array) with columns as [movement status, start_timestamp, start_latitude, start_longitude, end_timestamp, end_latitude, end_longitude].
 - `InferMobMat`: tidy up the trajectory matrix (infer undecided pieces, combine flights/pauses.)
 
-`mobmat2traj.py`
-This file imputes location for all time windows with missing data, based on observed trajectory matrix.
 
+`sogp_gps.py`
+This file is the core of sparse online Gaussian Process. It covers the algorithm described in [Csato and Opper (2001)](https://eprints.soton.ac.uk/259182/1/gp2.pdf).
+- `K0`: a kernel function to measure the similarity between x1 and x2.
+- `update_K`, `update_k`, `update_e_hat`, `update_gamma`, `update_q`, `update_s_hat`, `update_eta`, `update_alpha_hat`, `update_c_hat`, `update_s`, `update_alpha`, `update_c`, `update_Q`, `update_alpha_vec`, `update_c_mat`, `update_q_mat`, `update_s_mat`: are the updating rules for each parameters in the algorithm.
+- `SOGP`: A key function of this model. Given an 2d array of latitude and longitude, return a basis vector set of fixed size and relevant parameters for the updates in the future.
+- `BV_select`: The master function. Given the observed trajectory matrix, return representative trajectories of a fixed size and relevant parameters for the updates in the future.
+
+`mobmat2traj.py`
+This file imputes the missing trajectories based on the observed trajectory matrix.
 - Its main functions are `ImputeGPS` (for ...) and `Imp2traj` (for ...)
 - It contains two functions that are also used for generating summary statistics: `num_sig_places` (identify number of locations where participant spends x consecutive minutes, and is at least y m away from other locations) and `locate_home` (identify location that a participant spends most time between 9pm and 9 am)
 - It contains various helper functions:
@@ -77,47 +84,25 @@ This file imputes location for all time windows with missing data, based on obse
 - `checkbound`: check if the destination will be out of a reasonable range given the sampled flight
 - `create_tables`: initialize three 2d numpy arrays, one to store observed flights, one to store pauses, and one to store missing intervals.
 
-`simulate_gps_data.py`
-- `gen_basic_traj`:
-- `gen_basic_pause`:
-- `gen_route_traj`:
-- `gtraj_with_regular_visits`:
-- `gtraj_with_one_visit`:
-- `gtraj_random`:
-- `gen_all_traj`:
-- `remove_data`:
-- `prepare_data`:
-- `impute2second`:
-- `int2str`:
-- `sim_GPS_data`:
-
-`sogp_gps.py`
-- `K0`:
-- `update_K`:
-- `update_k`:
-- `update_e_hat`:
-- `update_gamma`:
-- `update_q`:
-- `update_s_hat`:
-- `update_eta`:
-- `update_alpha_hat`:
-- `update_c_hat`:
-- `update_s`:
-- `update_alpha`:
-- `update_c`:
-- `update_Q`:
-- `update_alpha_vec`:
-- `update_c_mat`:
-- `update_q_mat`:
-- `update_s_mat`:
-- `SOGP`:
-- `BV_select`:
-
 `traj2stats.py`
-- `gps_summaries`:
-- `gps_quality_check`:
-- `gps_stats_main`:
+This file converts the imputed trajectory matrix to summary statistics.
+- `gps_summaries`: converts the imputed trajectory matrix to summary statistics.
+- `gps_quality_check`: checks the data quality of GPS data. If the quality is poor, the imputation will not be executed. 
+- `gps_stats_main`: this is the main function of the jasmine module and it calls every function defined before. It is the function you should use as an end user. 
 
+`simulate_gps_data.py`
+- `gen_basic_traj`: generate a flight from l_s to l_e 
+- `gen_basic_pause`: generate a pause at l_s (location), t_s(time) until a ending point t_e, or for a given period t_diff
+- `gen_route_traj`: generate trajectories given a route
+- `gtraj_with_regular_visits`: generate trajectories following a certain pattern (The subject visits a same place multiple times)
+- `gtraj_with_one_visit`: generate trajectories following a certain pattern (The subject visits a same place only one time)
+- `gtraj_random`: generate trajectories following a certain pattern (The subject visits random places)
+- `gen_all_traj`: A key function that calls gtraj_with_regular_visits, gtraj_with_one_visit and gtraj_random to generates various of trajectories
+- `remove_data`: randomly remove p% of data to mimic the real-world GPS data with missingness 
+- `prepare_data`: convert the data matrix to pandas data frame
+- `impute2second`: convert the trajectory matrix to GPS data matrix (1 Hz)
+- `int2str`: convert integers to string. if the integer x is single-digit, covert it to "0x".
+- `sim_GPS_data`: the master function of this module. It returns simulated GPS data with specified missing rate, together with the ground truth of distance travelled and hometime. 
 
 # List of summary statistics
 
