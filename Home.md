@@ -34,6 +34,8 @@ For documentation of the trees, see:
 
 Explain how typical Beiwe data looks (study > participant > data_stream; sensors in on and off cycles, etc.). Mention that the methods are potentially useful for data generated differently too, but that that may require changes to the code.
 
+Did you know you can use Python to download Beiwe data even more conveniently than from the portal? Download mano and follow these instructions here: https://github.com/harvard-nrg/mano
+
 # Output & available summary statistics <a name="oas"/>
 
 ## GPS <a name="gps"/>
