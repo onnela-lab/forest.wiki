@@ -10,4 +10,18 @@ except:
     # Log that something went wrong
 ```
 
+Rather it is much better practice to create custom exception classes for handing errors that typical, well-defined:
+```
+class FileNotFound(Exception): pass
+class InvalidDataFormat(Exception): pass
 
+try:
+    # Do a whole bunch of stuff
+except FileNotFound:
+    # Skip this analysis
+except InvalidDataFormat:
+    # Try to fix data
+except Exception as e:
+    logging.error()
+    raise e
+```
