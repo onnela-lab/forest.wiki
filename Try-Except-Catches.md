@@ -1,5 +1,5 @@
 ## Advice Regarding Try-Except Logic
-In general, when contributing code to forest that utilizes exceptions, try to avoid using bare except clauses unless the desired outcome is to truly catch all possible exceptions within the try clauses and prevent them from execution. This guidance should be especially followed when attempting to log instances where an execution resulted in a well-defined error. 
+In general, when contributing code to Forest that utilizes exceptions, try to avoid using bare except clauses unless the desired outcome is to truly catch all possible exceptions within the try clauses and prevent them from execution. This guidance should be especially followed when attempting to log instances where an execution resulted in a well-defined error. 
 
 For instance, below is an example of an exception usage that should be avoid:
 ```
@@ -25,3 +25,28 @@ except Exception as e:
     logging.error()
     raise e
 ```
+
+Below is another example improper exceptions usage in Forest:
+```
+def get_data():
+    if some_condition:
+        raise InvalidDataFormat
+    return {"distance": distance}
+
+# Don't do this
+try:
+    data = get_data()
+    value = data["distence"]
+    # More lines of code
+except:
+    value = 0
+
+# Do this instead
+try:
+    data = get_data()
+except InvalidDataFormat:
+    data = {"distance": 0}
+value = data["distence"]
+# More lines of code
+```
+- In the above example, notice that the misspelled the word "distance" as "distence". As a result, an error signifying that the user is trying to access an unknown key in the dictionary should be throw. However, in the first try-except block, the user grouped the `data = get_data()` and the `value = data["distence"]` within the same try clause. As 
