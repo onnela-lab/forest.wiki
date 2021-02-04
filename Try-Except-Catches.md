@@ -26,7 +26,7 @@ except Exception as e:
     raise e
 ```
 
-Below is another example improper exceptions usage in Forest:
+Below is another example of improper exceptions usage in Forest:
 ```
 def get_data():
     if some_condition:
