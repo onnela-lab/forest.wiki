@@ -5,7 +5,8 @@
 ### Executive Summary:  
 
 ## Usage:  
-Create summaries of calls and texts data from the Beiwe app. 
+Create summaries of calls and texts data from the Beiwe app.
+ 
 
 ## Data:   
 Methods can be used the calls and texts data streams, which are collected on Android phones only.
