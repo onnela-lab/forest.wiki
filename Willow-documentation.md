@@ -41,7 +41,6 @@ ___
 |     Texting in-degree                 	|              	|     The total of unique individuals who texted to the subject.                                              	|
 |     Texting reciprocity               	|              	|     The total number of times a text is received or sent to a   unique person and day without response.     	|
 |     Texting responsiveness            	|              	|     The mean time before sending a text after a text is   received.                                         	|
-|
 |     Number of outgoing calls          	|              	|     The total number of outgoing calls initiated by the   subject.                                          	|
 |     Total outgoing call duration      	|              	|     The total amount of time spent on calls initiated by the   subject.                                     	|
 |     Call out-degree                   	|              	|     The total number of unique calls initiated by the subject.                                              	|
