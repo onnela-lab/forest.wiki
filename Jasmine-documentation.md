@@ -29,7 +29,7 @@ Furthermore, if you want to use jasmine for some participants only or for some t
 
 In addition, the main function takes four arguments that provide further flexibility:  
    - `tz_str`, string, the timezone where the study is/was conducted. Please use "`pytz.all_timezones`" to check all options. For example, "America/New_York".
-   - option, 'daily' or 'hourly' or 'both' for the temporal resolution for summary statistics.
+   - `option`, 'daily' or 'hourly' or 'both' for the temporal resolution for summary statistics.
    - `save_traj`, bool, True if you want to save the trajectories as a csv file, False if you don't (default: False).
    - `all_memory_dict` and `all_BV_set` are dictionaries from previous run (none if it's the first time).
 
