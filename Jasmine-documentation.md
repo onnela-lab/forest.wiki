@@ -33,7 +33,28 @@ In addition, the main function takes four arguments that provide further flexibi
    - `save_traj`, bool, True if you want to save the trajectories as a csv file, False if you don't (default: False).
    - `all_memory_dict` and `all_BV_set` are dictionaries from previous run (none if it's the first time).
 
-You can also tweak the parameters that change the assumptions of the imputation and summary statistics. The parameters are (1) `l1`: the scale parameter in the abs function in the daily kernel; (2) `l2`: the scale parameter in the abs function in the weekly kernel; (3) `l3`: the scale parameter in the geographical kernel if only latitude or longitude is used; (4) `g`: the scale parameter in the geographical kernel if both latitude and longitude are used; (5) `a1`: the scale parameter in the sin function in the daily kernel; (6) `a2`: the scale parameter in the sin function in the weekly kernel; (7) `b1`: the weight of daily kernel in the final kernel; (8) `b2`: the weight of weekly kernel in the final kernel; (9) `b3`: the weight of geographical kernel in the final kernel; (10) `d`: the number of basis vectors for flights and pauses using latitude/longitude as X in the kernel function. If N is specified here, there will be 4N basis vectors in total; (11) `sigma2`: the variance parameter in sparse online gaussian process; (12) `tol`: the tolerance/threshold of the residual to add the current observation to the basis vector set; (13) `switch`: the number of binary variables we want to generate in fucntion `I_flight`, which controls the difficulty to change the status from flight to pause or from pause to flight; (14) `num`: If specified as K, we will use top K trajectories in terms of the similarity to the current time and location in fucntion `I_flight`(to avoid the cumulative effect of many low prob trajs); (15) `linearity`: a scalar that controls the smoothness of a trajectory: a large linearity tends to have a more linear traj from starting point toward destination, a small one tends to have more random directions; (16) `method`: it should be 'TL', or 'GL' or 'GLC' (corresponding to temporal kernel only, geographical kernel only and combined kernel); (17) `itrvl`: the window size of moving average,  unit is second; (18) `accuracylim`: we filter out GPS record with accuracy higher than this threshold.  (19) `r`: the maximum radius of a pause; (20) `w`: a threshold for distance, if the distance to the great circle is greater than this threshold, we consider there is a knot; (21) `h`: a threshold of distance, if the movement between two timestamps is less than h, consider it as a pause and a knot                                                              
+You can also tweak the parameters that change the assumptions of the imputation and summary statistics. The parameters are  
+(1) `l1`: the scale parameter in the abs function in the daily kernel;   
+(2) `l2`: the scale parameter in the abs function in the weekly kernel;    
+(3) `l3`: the scale parameter in the geographical kernel if only latitude or longitude is used;   
+(4) `g`: the scale parameter in the geographical kernel if both latitude and longitude are used;   
+(5) `a1`: the scale parameter in the sin function in the daily kernel;   
+(6) `a2`: the scale parameter in the sin function in the weekly kernel;   
+(7) `b1`: the weight of daily kernel in the final kernel;   
+(8) `b2`: the weight of weekly kernel in the final kernel;   
+(9) `b3`: the weight of geographical kernel in the final kernel;    
+(10) `d`: the number of basis vectors for flights and pauses using latitude/longitude as X in the kernel function. If N is specified here, there will be 4N basis vectors in total;   
+(11) `sigma2`: the variance parameter in sparse online gaussian process;   
+(12) `tol`: the tolerance/threshold of the residual to add the current observation to the basis vector set;   
+(13) `switch`: the number of binary variables we want to generate in fucntion `I_flight`, which controls the difficulty to change the status from flight to pause or from pause to flight;   
+(14) `num`: If specified as K, we will use top K trajectories in terms of the similarity to the current time and location in fucntion `I_flight`(to avoid the cumulative effect of many low prob trajs);   
+(15) `linearity`: a scalar that controls the smoothness of a trajectory: a large linearity tends to have a more linear traj from starting point toward destination, a small one tends to have more random directions;   
+(16) `method`: it should be 'TL', or 'GL' or 'GLC' (corresponding to temporal kernel only, geographical kernel only and combined kernel); 
+(17) `itrvl`: the window size of moving average,  unit is second;   
+(18) `accuracylim`: we filter out GPS record with accuracy higher than this threshold.    
+(19) `r`: the maximum radius of a pause;   
+(20) `w`: a threshold for distance, if the distance to the great circle is greater than this threshold, we consider there is a knot;   
+(21) `h`: a threshold of distance, if the movement between two timestamps is less than h, consider it as a pause and a knot                                                                
 ### Output
 
 (1) summary statistics for all specified participants (.csv), see [[here | ##List-of-summary-statistics]]
