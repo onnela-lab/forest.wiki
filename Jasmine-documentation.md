@@ -16,12 +16,12 @@ For instructions on how to install forest, please visit [here](https://github.co
 ### Input
 
 When using jasmine, you should call function `gps_stats_main` and specify:
-   - `study_folder`, string, the path of the study folder. The study folder should contain for individual participants with a folder `gps` inside
+   - `study_folder`, string, the path of the study folder. The study folder should contain individual participant folder with a subfolder `gps` inside
    - `output_folder`, string, the path of the folder where you want to save results
 
 Furthermore, if you want to use jasmine for some participants only or for some time only, you can specify:
-   - `beiwe_id`: a list of beiwe IDs. If it is set to None, then it is a list of all available beiwe IDs in your study folder.
-   - `time_start`, `time_end` are starting time and ending time of the window of interest (default: ...).
+   - `beiwe_id`: a list of beiwe IDs. If it is set to None (default), then it is a list of all available beiwe IDs in your study folder.
+   - `time_start`, `time_end` are starting time and ending time of the window of interest.
      time should be a list of integers with format [year, month, day, hour, minute, second] (default: None).
      if `time_start` is None and `time_end` is None: then it reads all the available files.
      if `time_start` is None and `time_end` is given, then it reads all the files before the given time.
