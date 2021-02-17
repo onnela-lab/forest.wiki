@@ -49,7 +49,7 @@ You can also tweak the parameters that change the assumptions of the imputation 
 (13) `switch`: the number of binary variables we want to generate in fucntion `I_flight`, which controls the difficulty to change the status from flight to pause or from pause to flight;   
 (14) `num`: If specified as K, we will use top K trajectories in terms of the similarity to the current time and location in fucntion `I_flight`(to avoid the cumulative effect of many low prob trajs);   
 (15) `linearity`: a scalar that controls the smoothness of a trajectory: a large linearity tends to have a more linear traj from starting point toward destination, a small one tends to have more random directions;   
-(16) `method`: it should be 'TL', or 'GL' or 'GLC' (corresponding to temporal kernel only, geographical kernel only and combined kernel); 
+(16) `method`: it should be 'TL', or 'GL' or 'GLC' (corresponding to temporal kernel only, geographical kernel only and combined kernel);   
 (17) `itrvl`: the window size of moving average,  unit is second;   
 (18) `accuracylim`: we filter out GPS record with accuracy higher than this threshold.    
 (19) `r`: the maximum radius of a pause;   
