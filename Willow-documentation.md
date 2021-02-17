@@ -5,15 +5,19 @@
 ### Executive Summary:  
 
 ## Usage:  
-Create summaries of calls and texts data from the Beiwe app. The master function is `willow.log_stats.log_stats_main(study_folder,output_folder,tz_str,option,time_start,time_end,beiwe_id)` and it will return a csv file for each subject in the study folder, with the ID as the filename and each summary statistic about communication logs as a column. The statistics are summarized in a daily/hourly manner based on your choice.
+Create summaries of calls and texts data from the Beiwe app. The master function is `willow.log_stats.log_stats_main(study_folder,output_folder,tz_str,option,time_start,time_end,beiwe_id)` and it will return a csv file for each subject in the study folder, with the ID as the filename and each summary statistic about communication logs as a column. The statistics are summarized in a daily/hourly manner based on your choice.  
 
-`study_folder`: string, the path of the study folder which contains subfolders with names as Beiwe IDs.  
-`output_folder`: string, the path of the folder where you want to store the csv files.  
-`tz_str`: string, 
- 
-
-## Data:   
-Methods can be used the calls and texts data streams, which are collected on Android phones only.
+- `study_folder`, string, the path of the study folder. The study folder should contain individual participant folders with subfolders `calls`,`texts` inside
+- `output_folder`, string, the path of the folder where you want to save results
+- `tz_str`, string, the timezone where the study is/was conducted. Please use "`pytz.all_timezones`" to check all options. For example, "America/New_York".  
+- `option`, 'daily' or 'hourly' or 'both' for the temporal resolution for summary statistics.  
+- `time_start`, `time_end` are starting time and ending time of the window of interest.
+     time should be a list of integers with format [year, month, day, hour, minute, second] (default: None).
+     if `time_start` is None and `time_end` is None: then it reads all the available files.
+     if `time_start` is None and `time_end` is given, then it reads all the files before the given time.
+     if `time_start` is given and `time_end` is None, then it reads all the files after the given time. 
+- `beiwe_id`: a list of beiwe IDs. If it is set to None (default), then it is a list of all available beiwe IDs in your study folder.
+  
 
 ## Installation Instruction: 
 `from forest import willow`
