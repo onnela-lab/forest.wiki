@@ -1,11 +1,15 @@
 ### Author:  Greyson Liu
 
-### Last Update Date:  
+### Last Update Date: Feb 10, 2021
 
 ### Executive Summary:  
 
 ## Usage:  
-Create summaries of calls and texts data from the Beiwe app.
+Create summaries of calls and texts data from the Beiwe app. The master function is `willow.log_stats.log_stats_main(study_folder,output_folder,tz_str,option,time_start,time_end,beiwe_id)` and it will return a csv file for each subject in the study folder, with the ID as the filename and each summary statistic about communication logs as a column. The statistics are summarized in a daily/hourly manner based on your choice.
+
+`study_folder`: string, the path of the study folder which contains subfolders with names as Beiwe IDs.
+`output_folder`: string, the path of the folder where you want to store the csv files.
+`tz_str`: string, 
  
 
 ## Data:   
