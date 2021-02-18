@@ -39,7 +39,7 @@ Did you know you can use Python to download Beiwe data even more conveniently th
 # Output & available summary statistics <a name="oas"/>
 
 ## GPS <a name="gps"/>
-The outputs of the GPS module contains   
+The outputs of the GPS module contains:  
 (1) summary statistics for all specified participants (.csv);   
 (2) imputed trajectories (.csv) in terms of timestamp, latitude and longitude. By default, it is set to FALSE;   
 (3) a record (.csv) which contains start date/time and end date/time for each participant. It is useful for tracking whose data during which time range have been processed, especially for the online algorithm;   
