@@ -47,7 +47,7 @@ The outputs of the GPS module contains:
 (5) all_memory_dict (.pkl), which is also a dictionary, with the key as user ID and the value as a numpy array of other parameters for the user. If it is your first time run the code, it is set to NULL by default. If you want to continue your analysis from here in the future, all_memory_dict is expected to be an input in your new analysis and it will be updated in that run. The size of the file should be fixed overtime.   
 
 
-# List of summary statistics
+### List of summary statistics
 
 The summary statistics that are generated are listed below:
 
@@ -69,7 +69,7 @@ The summary statistics that are generated are listed below:
 |     Physical circadian rhythm stratified      |     Not Available         |     A continuous measurement of routine in the interval [0,1] that scores a day with 0 if there was a complete break from routine and 1 if the person followed the exact same routine as have in every other day of follow up    |  Calculated in the same way as Physical circadian rhythm, except the procedure is repeated separately for weekends and weekdays. |
 
 ## Call & text logs <a name="ctl"/>
-# List of summary statistics <a name="summary_tbl">
+### List of summary statistics <a name="summary_tbl">
 
 
 |     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
