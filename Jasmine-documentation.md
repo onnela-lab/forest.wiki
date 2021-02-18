@@ -57,7 +57,7 @@ You can also tweak the parameters that change the assumptions of the imputation 
 (21) `h`: a threshold of distance, if the movement between two timestamps is less than h, consider it as a pause and a knot                                                                
 ### Output
 
-(1) summary statistics for all specified participants (.csv), see [[here | ##List-of-summary-statistics]]
+(1) summary statistics for all specified participants (.csv)\
 
 (2) imputed trajectories (.csv)\
    Complete trajectories in terms of timestamp, latitude and longitude. By default, it is set to FALSE.
