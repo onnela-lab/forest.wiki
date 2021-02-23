@@ -32,7 +32,7 @@ In addition, the main function takes four arguments that provide further flexibi
    - `option`, 'daily' or 'hourly' or 'both' for the temporal resolution for summary statistics.
    - `save_traj`, bool, True if you want to save the trajectories as a csv file, False if you don't (default: False).
    - `all_memory_dict` and `all_BV_set` are dictionaries from previous run (none if it's the first time).
-   - `parameters`, a list of parameters, the details are as below.
+   - `parameters`, a list of parameters, by default it is set to None. The details are as below.
 
 You can also tweak the parameters that change the assumptions of the imputation and summary statistics. The parameters are  
 (1) `l1`: the scale parameter in the abs function in the daily kernel;   
