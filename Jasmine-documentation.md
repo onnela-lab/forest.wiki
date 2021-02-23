@@ -15,7 +15,7 @@ For instructions on how to install forest, please visit [here](https://github.co
 ## Data
 ### Input
 
-When using jasmine, you should call function `gps_stats_main` and specify:
+When using jasmine, you should call function `gps_stats_main(study_folder, output_folder, tz_str, option, save_traj, time_start = None, time_end = None, beiwe_id = None, parameters = None, all_memory_dict = None, all_BV_set=None)` and specify:
    - `study_folder`, string, the path of the study folder. The study folder should contain individual participant folder with a subfolder `gps` inside
    - `output_folder`, string, the path of the folder where you want to save results
 
@@ -32,6 +32,7 @@ In addition, the main function takes four arguments that provide further flexibi
    - `option`, 'daily' or 'hourly' or 'both' for the temporal resolution for summary statistics.
    - `save_traj`, bool, True if you want to save the trajectories as a csv file, False if you don't (default: False).
    - `all_memory_dict` and `all_BV_set` are dictionaries from previous run (none if it's the first time).
+   - `parameters`, a list of parameters, the details are as below.
 
 You can also tweak the parameters that change the assumptions of the imputation and summary statistics. The parameters are  
 (1) `l1`: the scale parameter in the abs function in the daily kernel;   
