@@ -156,5 +156,5 @@ The summary statistics that are generated are listed below:
 A flight is defined to be a longest straight-line trip of a particle from one location to another without a directional change or pause. Technically, we define the straight line between A and B to be a flight if and only if the following conditions are met. (1) The distance between any two consecutively sampled positions between and is larger than `r` meters (i.e., no pause during a flight). (2) When we draw a straight line from A to B, the sampled positions between these two endpoints are at a distance less than `w` meters from the line. The distance between the line and a position is the length of a perpendicular line from that position to the line. (3) For the next sampled position C after B, positions and the straight line between A and C do not satisfy conditions (1) and (2). By default, two consecutive sampled positions are 10 seconds apart, `w` = `r` = 10 meters. We consider that a participant has a pause if the distance that he has moved during a 30 second period is less than `r` meters. By default, `r`=10.  
 
 - Definition of a place  
-A place is defined as a location (with a 25 meter radius) in which a person has remained for 15 minutes.
+A place is defined as a location where a person has paused for at least 15 minutes.
 
