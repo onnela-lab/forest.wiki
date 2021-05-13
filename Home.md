@@ -80,23 +80,24 @@ The summary statistics that are generated are listed below:
 
 |     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
 |---------------------------------------	|--------------	|-------------------------------------------------------------------------------------------------------------	|
-|     Total_char_s                      	|       int       	|     The total number of characters texted by the subject.                                                   	|
-|     Texting out-degree                	|       int       	|     The total number of unique subjects to which the subject   sent texts.                                  	|
-|     Num_s                             	|       int       	|     The total number of texts received by the subject.                                                      	|
-|     Total_char_s                      	|        int      	|     The total number of characters of text received by the   subject.                                       	|
-|     Texting in-degree                 	|        int      	|     The total of unique individuals who texted to the subject.                                              	|
-|     Texting reciprocity               	|      int        	|     The total number of times a text is received or sent to a unique person and day without response.     	|
-|     Texting responsiveness            	|       float       	|     The mean time before sending a text after a text is received. (min) The sent text is to the same phone number that the text is received from.                                         	|
-|     Number of outgoing calls          	|        int      	|     The total number of outgoing calls initiated by the   subject.                                          	|
-|     Total outgoing call duration      	|        float      	|     The total amount of time spent on calls initiated by the subject. (min)                                    	|
-|     Call out-degree                   	|      int        	|     The total number of unique calls initiated by the subject.                                              	|
-|     Number of incoming calls          	|       int       	|     The total number of calls received by the subject.                                                      	|
-|     Total incoming call durations     	|        float      	|     The total amount of time spent on calls received by the   subject. (min)                                     	|
-|     Call in-degree                    	|      int        	|     The total number of unique calls received by the subject.                                               	|
-|     Call reciprocity                  	|      int        	|     The total number of times a call is received or sent to a   unique person and day without response.     	|
-|     Call responsiveness               	|        float      	|     The mean time before initiating a call after receiving a   call. (min)                                     	|
-
-
+|     num_in_call                     	|       int       	|     The total number of incoming calls.                                                |
+|     num_out_call                	|       int       	|     The total number of outgoing calls.                                  	|
+|     num_mis_call                            	|       int       	|     The total number of missed calls.                                                     	|
+|     num_in_caller                      	|        int      	|     The total number of unique individuals who called the subject.                                      	|
+|     num_out_caller                 	|        int      	|             The total number of unique individuals called by the subject.                                              	|
+|     num_mis_caller               	|      int        	|     The total number of unique individuals who called the subject but without answering.     	|
+|     total_mins_in_calls          	|       float       	|     The duration (minute) of all incoming calls.                                         	|
+|     total_mins_out_call          	|        float      	|     The duration (minute) of all outgoing calls.                                           	|
+|     num_s      	|        int      	|     The total number of sent SMS.                                   	|
+|     num_r                   	|      int        	|     The total number of received SMS.                                              	|
+|     num_mms_s          	|       int       	|     The total number of sent MMS.                                                      	|
+|     num_mms_r    	|        int      	|     The total number of received MMS.                                     	|
+|     num_s_tel                    	|      int        	|     The total number of unique phone numbers that sent messages to the subject.                                               	|
+|     num_r_tel                  	|      int        	|     The total number of unique phone numbers that received messages from the subject.     	|
+|     total_char_s               	|        int      	|     The total number of characters in all sent messages.                                    |
+|     total_char_r   	|        int      	|     The total number of characters in all received messages.                                      	|
+|     text_reciprocity_incoming   	|        int      	|     The total number of unique phone numbers that sent messages to the subject but didn't get replied.                                     	|
+|     text_reciprocity_outgoing  	|        int      	|     The total number of unique phone numbers that received messages from the subject but didn't reply.                                     	|
 ## Surveys <a name="sur"/>
 
 ## Based on multiple data streams <a name="bom"/>
