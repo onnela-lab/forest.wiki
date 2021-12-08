@@ -17,7 +17,8 @@ Use `sycamore` to process and analyze Beiwe survey data.
 ## Usage:  
 Download raw data from your Beiwe server and use this package to process the data in the `survey_timings` data stream. Summary data provides metrics around survey submissions and survey question completion.  
 
-#### Config File: Some of the outputs of sycamore depend on a config file. This file is a json file that has all of the survey information currently on a study. `answers_summary.csv` and `survey_submits_summary.csv` will only be generated with the config file. If you would like access to these outputs, please contact the Onnela Lab for a copy of your study's config file. 
+#### Config File:  
+Some of the outputs of sycamore depend on a config file. This file is a json file that has all of the survey information currently on a study. `answers_summary.csv` and `survey_submits_summary.csv` will only be generated with the config file. If you would like access to these outputs, please contact the Onnela Lab for a copy of your study's config file. 
  
 Outputs include:  
 
