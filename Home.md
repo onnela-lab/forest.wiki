@@ -1,37 +1,42 @@
-Welcome to the forest wiki!
-
-forest is the ...package by .... Subpackages...trees...
-
-_
 ## Table of Contents
-1.  [Documentation](#doc)
-2.  [Expected input data](#eip)
-3.  [Output & available summary statistics](#oas)
+1. [Welcome to the Forest documentation](#welcome)
+2.  [Forest trees](#doc)
+3.  [Expected input data](#eip)
+4.  [Output & available summary statistics](#oas)
 	* [GPS](#gps)
 	* [Call & text logs](#ctl)
 	* [Surveys](#sur)
 	* [Based on multiple data streams](#bom)
-4.  [Information for contributors](#ifc)
+5.  [Information for contributors](#ifc)
 	* [GitHub](#git)
 	* [When working on your tree](#wwo)
 	* [Code review](#rev)
 	* [Tree name](#trn)
-5.  [Other resources](#ore)
+6.  [Other resources](#ore)
 
-# Documentation <a name="doc"/>
+Last edited: Feb 11, 2022 
 
-For documentation of the trees, see:
-- Jasmine: [[documentation here | Jasmine documentation]]
-    - Location data imputation and mobility summary statistics
-    - Input: GPS data
-- Willow: [[documentation here | Willow documentation]]
-    - Call log and text log summary statistics 
-    - Input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]])
-- Poplar: [[documentation here |Poplar documentation]] and [[example code here |Poplar example code]]
-    - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
-- Sycamore: [[documentation here | Sycamore documentation]]  
-    - Survey data summary statistics and preprocessed data
-    - input: survey_timings data
+# Welcome to the Forest documentation <a name="welcome"/>
+
+Forest is a library for analyzing smartphone-based high-throughput digital phenotyping data collected with the [Beiwe platform](https://www.beiwe.org/). Forest implements methods as a Python 3.6 package. Forest is integrated into the Beiwe back-end on AWS but can also be run locally. 
+
+# Forest trees <a name="doc"/>
+
+Forest structure is based in subpackages, or *trees*, each of which addresses a specific area of analytics. 
+
+- **Jasmine**: [[documentation here | Jasmine documentation]]
+  - Location data imputation and mobility summary statistics
+  - Input: GPS data
+  - Current maintainer: Marta Karas
+- **Willow**: [[documentation here | Willow documentation]]
+  - Call log and text log summary statistics 
+  - Input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]])
+- **Poplar**: [[documentation here |Poplar documentation]] and [[example code here |Poplar example code]]
+  - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
+- **Sycamore**: [[documentation here | Sycamore documentation]]  
+  - Survey data summary statistics and preprocessed data
+  - input: survey_timings data
+  - Current maintainer: Zachary Clement
 
 # Expected input data <a name="eip"/>
 
