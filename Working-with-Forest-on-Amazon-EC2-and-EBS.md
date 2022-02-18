@@ -445,7 +445,7 @@ which all the users have full permissions set.
 Set full permissions for all users to `dropbox.py` file.
 
 ``` sh
-chmod u=rwx,g=rwx,o=rwx /dv1-mount-point/shared/apps/dropbox.py
+chmod 777 /dv1-mount-point/shared/apps/dropbox.py
 ```
 
 Use `dropbox.py` to download, install, and start the Dropbox daemon. In
