@@ -18,7 +18,7 @@ Last edited: Feb 11, 2022
 
 # Welcome to the Forest documentation <a name="welcome"/>
 
-Forest is a library for analyzing smartphone-based high-throughput digital phenotyping data collected with the [Beiwe platform](https://www.beiwe.org/). Forest implements methods as a Python 3.6 package. Forest is integrated into the Beiwe back-end on AWS but can also be run locally. 
+Forest is a library for analyzing smartphone-based high-throughput digital phenotyping data collected with the [Beiwe platform](https://www.beiwe.org/). Forest implements methods as a Python 3.8 package. Forest is integrated into the Beiwe back-end on AWS but can also be run locally. 
 
 # Forest trees <a name="doc"/>
 
