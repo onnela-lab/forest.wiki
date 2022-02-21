@@ -751,7 +751,7 @@ where `0` is a value of an argument passed to
 `run_download_data_gps_AWS.sh` (and then to `download_data_gps_AWS.py`
 via `$1`).
 
-### Run multiple `bash` scripts concurrently, in the background <a name="run_multiple_bash_scripts_concurrently_in_the_background"/>
+### Run multiple `bash` scripts concurrently in the background <a name="run_multiple_bash_scripts_concurrently_in_the_background"/>
 
 The motivation for wrapping up a Python script call (and Anaconda
 environment activation/deactivation) into a one `bash` script is that it
