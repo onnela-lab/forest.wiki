@@ -66,7 +66,7 @@ In this wiki page, we assume that:
     could look in the lines of
     `ec2-user@ec2-1-1-1-1.compute-1.amazonaws.com`.
 
-At Onnela lab, it is likely all these four have been done by JP.
+At the Onnela lab, it is likely all these four have been done by JP.
 
 # SSH to an EC2 instance using a PEM key <a name="ssh_to_an_ec2_instance"/>
 
@@ -93,7 +93,7 @@ ssh -i DP-four-user.pem ec2-user@ec2-1-1-1-1.compute-1.amazonaws.com
 ```
 
 where `ec2-use` is a username and `ec2-1-1-1-1.compute-1.amazonaws.com`
-is a EC2 public DNS URL. This particular DNS URL is made-up for security
+is an EC2 public DNS URL. This particular DNS URL is made-up for security
 reasons and we will use it throughout this wiki page.
 
 Once you ssh, you can type `lscpu` to see CPU capacity and `lsmem` to
@@ -112,7 +112,7 @@ References used:
 4.  [Understanding File
     Permissions](https://www.multacom.com/faq/password_protection/file_permissions.htm)
 
-To make newly attached EBS volume, we can format it to set up a file
+To make the newly attached EBS volume, we can format it to set up a file
 system on it and then mount it, i.e. make it accessible from EC2 as if
 it was a normal local disk. We follow steps from reference 1. Root user
 privileges will be needed to perform these steps.
@@ -191,7 +191,7 @@ alphanumeric characters.
 ### Create new users at EC2 <a name="create_new_users_at_ec2"/>
 
 We assume that individuals who use EC2/EBS should generally access EC2
-instance via one’s respective non-root user account and and use root
+instance via one’s respective non-root user account and use root
 account only when needed. Here, we show how to add a new user named
 `marta`.
 
@@ -205,7 +205,7 @@ sudo su - marta
 ```
 
 Add the SSH public key to the user account. General guidance on
-generating a key pair (public and private key) for the use with AWS can
+generating a key pair (public and private key) for use with AWS can
 be found in reference 3. If you prefer for user `marta` to use the same
 key pair as the `ec2-user`, you can retrieve public key from a
 `ec2-user`’s private PEM key using the command below. The command places
@@ -262,7 +262,7 @@ PEM key” section) and ssh to the EC2 instance
 ssh -i <PEM key file name>.pem martar@ec2-1-1-1-1.compute-1.amazonaws.com
 ```
 
-where `<PEM key file name>.pem` is a file name of private PEM key for
+where `<PEM key file name>.pem` is a file name of the private PEM key for
 user `marta`, possibly different than `DP-four-user.pem` of `ec2-user`.
 
 ### Review the file permissions of the new EBS volume mount <a name="review_the_file_permissions"/>
@@ -280,7 +280,7 @@ all users on all EC2 instances that have the file system mounted.
 sudo chmod 777 /dv1-mount-point
 ```
 
-You may want to create subdirectory under `dv1-mount-point` for user
+You may want to create a subdirectory under `dv1-mount-point` for user
 `marta`. The commands below create the subdirectory, make user `marta`
 its owner, and grant privilege that only owner can write but everybody
 else can read and execute files in the directory (recursively).
@@ -343,7 +343,7 @@ using user `marta` credentials.
 sftp -i DP-four-user.pem marta@ec2-1-1-1-1.compute-1.amazonaws.com
 ```
 
-where `DP-four-user.pem` is the name of private PEM key of user `marta`.
+where `DP-four-user.pem` is the name of the private PEM key of user `marta`.
 
 To get a list of all available SFTP commands, type `help`, or `?`. These
 include:
@@ -381,13 +381,13 @@ open. To connect with EC2,
 -   set `Username` of choice (e.g., `marta`),
 -   set `Password` to the password corresponding to the username of
     choice (or keep the field empty if there is no password set for a
-    particular EC2 user) ,
--   for `SSH Private Key`, navigate to and select private PEM key file
+    particular EC2 user),
+-   for `SSH Private Key`, navigate to and select the private PEM key file
     used to SSH to the EC2 instance (e.g., `DP-four-user.pem`),
 -   select `Add to Keychain`,
 -   click `Connect`.
 
-If connection is successful, a new Cyberduck window appears that allows
+If the connection is successful, a new Cyberduck window appears that allows
 to browse the remote directory and transfer files from/to a local
 machine via drag-and-drop.
 
@@ -401,7 +401,7 @@ protected information.
 ### Headless Dropbox <a name="headless_dropbox"/>
 
 A possible solution is to maintain a Dropbox directory that is synced
-with a remote server. This approach is disussed in the next section.
+with a remote server. This approach is discussed in the next section.
 
 # Transfer files between Dropbox and EC2/EBS <a name="transfer_files_between_dropbox_and_ec2_ebs"/>
 
@@ -416,12 +416,12 @@ This section addresses a specific case scenario when a collaborator
 shares with us data via Dropbox (e.g., from their Dropbox Business
 account with MGB), the “target destination” of the data is the EBS
 volume, but the data is so large that it cannot be first downloaded
-locally and than uploaded to the EBS volume via the approaches listed
+locally and then uploaded to the EBS volume via the approaches listed
 earlier. (For example, [Cyberduck does allow to transfer files from
 Dropbox server to
 EC2/EBS](https://www.ihaveapc.com/2020/01/how-to-use-cyberduck-to-connect-to-ftp-servers-dropbox-google-drive-and-amazon-s3/)
 without an intermediate step of downloading to a local machine, but the
-approach is not feasible for large files due to very long transferreing
+approach is not feasible for large files due to very long transferring
 time and issues resulting from any internet connection interruptions.)
 
 From my experience as of today, installing a “headless” Dropbox on the
@@ -462,7 +462,7 @@ EC2/EBS syncing.
 Download the Python script `dropbox.py` linked in the [reference 1.
 website](https://help.dropbox.com/installs-integrations/desktop/linux-commands).
 (Ctrl+F `python` on the website to locate the link). Upload the script
-to location that is accessible to all users. Here, I used
+to a location that is accessible to all users. Here, I used
 
 ``` sh
 put /Users/martakaras/Desktop/dropbox.py  /dv1-mount-point/shared/apps
@@ -480,7 +480,7 @@ chmod 777 /dv1-mount-point/shared/apps/dropbox.py
 Use `dropbox.py` to download, install, and start the Dropbox daemon. In
 the below command, the `HOME=/dv1-mount-point/shared` part indicates
 where the `Dropbox` directory will be located. Using this each time we
-use `dropbox.py` is the key to have `Dropbox` directory syncing in a
+use `dropbox.py` is the key to having `Dropbox` directory syncing in a
 location other than the default Dropbox daemon location (see “Note
 regarding Dropbox availability for use on EC2/EBS for all users” above).
 
@@ -488,7 +488,7 @@ regarding Dropbox availability for use on EC2/EBS for all users” above).
 HOME=/dv1-mount-point/shared /dv1-mount-point/shared/apps/dropbox.py start -i
 ```
 
-where option `-i` do auto install the Dropbox daemon if it is not
+where option `-i` do the auto-install of the Dropbox daemon if it is not
 available on the system yet.
 
 Follow the instructions from the console (including authorizing access
@@ -535,13 +535,13 @@ are installed on the EB2 instance.
 sudo yum install libXcomposite libXcursor libXi libXtst libXrandr alsa-lib mesa-libEGL libXdamage mesa-libGL libXScrnSaver -y 
 ```
 
-Navigate to directory where every user has an access to.
+Navigate to a directory where every user has access to. Here, I used `/` directory. 
 
 ``` sh
 cd /
 ```
 
-Download the installer script for latest version of Anaconda. Go to
+Download the installer script for the latest version of Anaconda. Go to
 <https://www.anaconda.com/products/individual>, find the one for Linux,
 right-click on the download button and use “Copy Link Address” to copy
 the download address link. Download the file using the link, e.g.
@@ -552,9 +552,9 @@ wget https://repo.anaconda.com/archive/Anaconda3-2021.11-Linux-x86_64.sh
 
 Run the downloaded script.
 
--   When prompted for the installation location, use a one that all
+-   When prompted for the installation location, use one that all
     users will have access to. I used `/opt/anaconda` (I later noted
-    that internet suggests `/opt/anaconda/anaconda3` quite often).
+    that internet suggests `/opt/anaconda/anaconda3` quite often instead).
 -   When prompted
     `Do you wish the installer to initialize Anaconda3 by running conda init?`,
     select yes.
@@ -571,7 +571,7 @@ sudo chmod ugo+w /opt/anaconda
 ```
 
 Add the following passage to user-specific `.bashrc` file located at
-user’s home directory – for any user who should to have access to that
+user’s home directory – for any user who should have access to that
 installation of Anaconda.
 
 -   To learn the home directory of a user, use `echo $HOME`. For
@@ -580,7 +580,7 @@ installation of Anaconda.
     `/home/ec2-user/.bashrc`.
 -   We may want to repeat this pasting procedure for every non-root user
     too (e.g., user `marta`).
--   Note the passage below my differ depending on the Anaconda
+-   Note the passage below may differ depending on the Anaconda
     installation location you chose. Assuming you were installing with
     the `ec2-user` user using `sudo`, your specific passage can be found
     in `/root/.bashrc`.
@@ -609,7 +609,7 @@ functions), source user’s `.bashrc` profile.
 source $HOME/.bashrc
 ```
 
-Since now on, you should be able to use `conda` functions, e.g.
+From now on, you should be able to use `conda` functions, e.g.
 
 ``` sh
 conda list
@@ -699,7 +699,7 @@ References:
 
 Assume we are ssh-ed to the EC2 instance. The below commands activate
 Anaconda environment of choice (here, `forest_main`), navigate to the
-Python script location, run an an exemplary Python file, and deactivate
+Python script location, run an exemplary Python file, and deactivate
 the environment.
 
 ``` sh
@@ -720,7 +720,7 @@ job_id = int(sys.argv[1])
 
 ### Wrap a Python script call into a `bash` script
 
-The commands from above subsection “Running a Python file from a command
+The commands from the above subsection “Running a Python file from a command
 line” can be wrapped into a following `bash` script, named
 e.g. `run_download_data_gps_AWS.sh`:
 
@@ -771,7 +771,7 @@ where:
     after we exit the terminal we used to ssh to EC2 (see reference 1).
 
 The above example launches 10 concurrent background jobs, each with
-distinct value that is later used to define `job_id` variable value in
+a distinct value that is later used to define `job_id` variable value in
 our `download_data_gps_AWS.py` Python script.
 
 Consider the case where a list of, say, N=100 Beiwe IDs is available.
