@@ -718,7 +718,7 @@ job_id = int(sys.argv[1])
 # (...)
 ```
 
-### Wrap a Python script call into a `bash` script
+### Wrap a Python script call into a `bash` <a name="script wrap_a_python_script_call_into_a_bash_script"/>
 
 The commands from the above subsection “Running a Python file from a command
 line” can be wrapped into a following `bash` script, named
