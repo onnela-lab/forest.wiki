@@ -1,15 +1,44 @@
 Contributors: Marta Karas ([@martakarass](https://github.com/martakarass))
 
-Last edited: Feb 18, 2022
+Last edited: Feb 20, 2022
 
-# Welcome to the wiki page
+### Table of Contents
+
+* [Welcome to the wiki page](#welcome_to_the_wiki_page)
+* [Amazon EC2 and EBS](#amazon_ec2_and_ebs)
+* [Starting setup](#starting_setup)
+* [SSH to an EC2 instance using a PEM key](#ssh_to_an_ec2_instance)
+* [Make an EBS volume available for use on EC2 Linux instance](#make_an_ebs_volume_available)
+    * [Create a file system](#create_a_file_system)
+    * [Mount the volume](#mount_the_volume)
+    * [Create new users at EC2](#create_new_users_at_ec2)
+    * [Review the file permissions of the new EBS volume mount](#review_the_file_permissions)
+    * [Automatically mount an attached EBS volume after reboot](#automatically_mount_an_attached_ebs)
+* [Transfer files between local machine and EC2/EBS](#transfer_files_between_local_machine_and_ec2_ebs)
+    * [SFTP](#sftp)
+    * [Cyberduck](#cyberduck)
+    * [GitHub repo](#git_hub_repo)
+    * [Headless Dropbox](#headless_dropbox)
+* [Transfer files between Dropbox and EC2/EBS](#transfer_files_between_dropbox_and_ec2_ebs)
+    * [Note regarding Dropbox availability for use on EC2/EBS for all users](#note_regarding_dropbox_availability)
+    * [Note regarding syncing all files initially](#note_regarding_syncing_all_files_initially)
+    * [Install and use Dropbox daemon](#install_and_use_dropbox_daemon)
+* [Install and use Anaconda on Linux instance](#install_and_use_anaconda_on_linux_instance)
+    * [Install Anaconda](#install_anaconda)
+    * [Use Anaconda on Linux Instance](#use_anaconda)
+* [Install Forest Python library](#install_forest_python_library)
+* [Run a Python file from multiple concurrent jobs running in the background](#run_a_python_file_from_multiple_concurrent_jobs)
+    * [Wrap a Python script call into a bash script](#wrap_a_python_script_call_into_a_bash_script)
+    * [Run multiple bash scripts concurrently in the background](#run_multiple_bash_scripts_concurrently_in_the_background)
+
+# Welcome to the wiki page <a name="welcome_to_the_wiki_page"/>
 
 This wiki page provides a quick start for using AWS EC2 and EBS to work
-with Beiwe and other collaborator’s data.
+with Beiwe and other collaborators’ data. In particular, it includes guidelines to leverage AWS multicore computing environment and to run a Python file from multiple concurrent jobs running in the background. 
 
-# Amazon EC2 and EBS
+# Amazon EC2 and EBS <a name="amazon_ec2_and_ebs"/>
 
-AWS is one of many cloud server providers. AWS offer various services,
+Amazon Web Services (AWS) is one of many cloud server providers. AWS offer various services,
 including Amazon Elastic Compute Cloud ([Amazon
 EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html))
 and Amazon Elastic Block Store ([Amazon
@@ -24,7 +53,7 @@ EBS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html)).
     long-term persistence (does not get deleted when you stop,
     hibernate, or terminate your instance).
 
-# Starting setup
+# Starting setup <a name="starting_setup"/>
 
 In this wiki page, we assume that:
 
@@ -39,7 +68,7 @@ In this wiki page, we assume that:
 
 At Onnela lab, it is likely all these four have been done by JP.
 
-# SSH to an EC2 instance using a PEM key
+# SSH to an EC2 instance using a PEM key <a name="ssh_to_an_ec2_instance"/>
 
 To access EC2 instance through SSH, use a private key PEM file. Here,
 the file is called `"DP-four-user.pem"`. It is likely the PEM file has
@@ -70,7 +99,7 @@ reasons and we will use it throughout this wiki page.
 Once you ssh, you can type `lscpu` to see CPU capacity and `lsmem` to
 see memory of EC2.
 
-# Make an EBS volume available for use on EC2 Linux instance
+# Make an EBS volume available for use on EC2 Linux instance <a name="make_an_ebs_volume_available"/>
 
 References used:
 
@@ -88,7 +117,7 @@ system on it and then mount it, i.e. make it accessible from EC2 as if
 it was a normal local disk. We follow steps from reference 1. Root user
 privileges will be needed to perform these steps.
 
-### Create a file system
+### Create a file system <a name="create_a_file_system"/>
 
 Ssh to the EC2 instance as user with root privileges. Each Linux
 instance launches with a default Linux system user account with root
@@ -125,7 +154,7 @@ Create a file system on EBS volume.
 sudo mkfs -t xfs /dev/nvme1n1
 ```
 
-### Mount the volume
+### Mount the volume <a name="mount_the_volume"/>
 
 Use the `mkdir` command to create a mount point directory for EBS
 volume. The mount point is where the volume is located in the file
@@ -159,7 +188,7 @@ sudo lsblk -f
 Here, `2b2b2b2b(...)` is a made-up security replacement for a passage of
 alphanumeric characters.
 
-### Create new users at EC2
+### Create new users at EC2 <a name="create_new_users_at_ec2"/>
 
 We assume that individuals who use EC2/EBS should generally access EC2
 instance via one’s respective non-root user account and and use root
@@ -236,7 +265,7 @@ ssh -i <PEM key file name>.pem martar@ec2-1-1-1-1.compute-1.amazonaws.com
 where `<PEM key file name>.pem` is a file name of private PEM key for
 user `marta`, possibly different than `DP-four-user.pem` of `ec2-user`.
 
-### Review the file permissions of the new EBS volume mount
+### Review the file permissions of the new EBS volume mount <a name="review_the_file_permissions"/>
 
 We review the file permissions of the new EBS volume mount to make sure
 that all users (root and non-root) can write to the volume. For more
@@ -262,7 +291,7 @@ sudo chown marta:marta /dv1-mount-point/marta
 sudo chmod -R 755 /dv1-mount-point/marta
 ```
 
-### Automatically mount an attached EBS volume after reboot
+### Automatically mount an attached EBS volume after reboot <a name="automatically_mount_an_attached_ebs"/>
 
 Following reference 1, we set up an automated mounting of the EBS volume
 in case of a system reboot.
@@ -299,12 +328,12 @@ editor; see above) and add the following entry, save and exit the file.
 See reference 1. for optional steps for checking whether the above
 procedure worked out.
 
-# Transfer files between local machine and EC2/EBS
+# Transfer files between local machine and EC2/EBS <a name="transfer_files_between_local_machine_and_ec2_ebs"/>
 
 There are several ways of transferring files between a local machine to
 EC2/EBS remotes.
 
-### SFTP (Secure File Transfer Protocol; SSH File Transfer Protocol)
+### SFTP (Secure File Transfer Protocol; SSH File Transfer Protocol) <a name="sftp"/>
 
 On your local machine, go to the directory where your EC2 access private
 PEM key is stored. The following command opens an SFTP connection to EC2
@@ -336,7 +365,7 @@ The following command sends a file to `marta`’s user directory at EBS:
 put /Users/martakaras/Desktop/dropbox.py /dv1-mount-point/marta/
 ```
 
-### Cyberduck
+### Cyberduck <a name="cyberduck"/>
 
 [Cyberduck](https://cyberduck.io/) is an open-source application that
 allows browsing and sending/downloading files to/from a remote server.
@@ -362,19 +391,19 @@ If connection is successful, a new Cyberduck window appears that allows
 to browse the remote directory and transfer files from/to a local
 machine via drag-and-drop.
 
-### GitHub repo
+### GitHub repo <a name="git_hub_repo"/>
 
 A possible solution is to maintain a GitHub repository that is cloned in
 both local machine and remote server. Note that even if the GitHub
 repository is private, one should never push to the repository any
 protected information.
 
-### Headless Dropbox
+### Headless Dropbox <a name="headless_dropbox"/>
 
 A possible solution is to maintain a Dropbox directory that is synced
 with a remote server. This approach is disussed in the next section.
 
-# Transfer files between Dropbox and EC2/EBS
+# Transfer files between Dropbox and EC2/EBS <a name="transfer_files_between_dropbox_and_ec2_ebs"/>
 
 References:
 
@@ -399,7 +428,7 @@ From my experience as of today, installing a “headless” Dropbox on the
 EC2/EBS and syncing our Dropbox account which whom the data has been
 shared – is an efficient way of file transferring in such a case.
 
-### Note regarding Dropbox availability for use on EC2/EBS for all users
+### Note regarding Dropbox availability for use on EC2/EBS for all users <a name="note_regarding_dropbox_availability"/>
 
 Many instructions to be found on the web provide a default way of
 installing Dropbox via command line that installs the application in the
@@ -414,7 +443,7 @@ The instructions below borrow from reference 2. and a few others to
 force Dropbox daemon to create `Dropbox` directory and sync files at a
 particular location on EBS.
 
-### Note regarding syncing all files initially
+### Note regarding syncing all files initially <a name="note_regarding_syncing_all_files_initially"/>
 
 Some comments on the web report that they were unable to sync
 selectively before the syncing of all the files available at one’s
@@ -428,7 +457,7 @@ A solution to avoid that would be to create a new Dropbox account that
 only has the directory with collaborators shared with, and use that for
 EC2/EBS syncing.
 
-### Installing and using Dropbox daemon
+### Install and use Dropbox daemon <a name="install_and_use_dropbox_daemon"/>
 
 Download the Python script `dropbox.py` linked in the [reference 1.
 website](https://help.dropbox.com/installs-integrations/desktop/linux-commands).
@@ -484,7 +513,7 @@ directory, recursively.
 chmod -R 755 /dv1-mount-point/shared/Dropbox
 ```
 
-# Install and use Anaconda on Linux instance
+# Install and use Anaconda on Linux instance <a name="install_and_use_anaconda_on_linux_instance"/>
 
 References:
 
@@ -496,7 +525,7 @@ that aims to simplify package management. Among others, Anaconda allows
 to create multiple so-called environments, each of which may have its
 own version of Python and its own versions of Python packages.
 
-### Install Anaconda
+### Install Anaconda <a name="install_anaconda"/>
 
 Assume we are ssh-ed to the EC2 instance as user with root privileges,
 `ec2-user`. Before installing Anaconda, make sure the following packages
@@ -586,7 +615,7 @@ Since now on, you should be able to use `conda` functions, e.g.
 conda list
 ```
 
-### Using Anaconda on Linux Instance
+### Use Anaconda on Linux Instance <a name="use_anaconda"/>
 
 A neat thing about the setup that follows from the above installation is
 that while Anaconda installation and `base` environment are shared among
@@ -634,7 +663,7 @@ conda info -e
 Here, two Anaconda environments are available: `base` (currently active,
 as denoted by `*`) and `forest_main` (not currently active).
 
-# Install `forest` Python library
+# Install `forest` Python library <a name="install_forest_python_library"/>
 
 [Forest](https://github.com/onnela-lab/forest) is a Python library for
 analyzing smartphone-based high-throughput digital phenotyping data
@@ -659,7 +688,7 @@ branch.
 pip install git+https://github.com/onnela-lab/forest.git@main
 ```
 
-# Running a Python file from multiple concurrent jobs running in the background
+# Run a Python file from multiple concurrent jobs running in the background <a name="run_a_python_file_from_multiple_concurrent_jobs"/>
 
 References:
 
@@ -689,7 +718,7 @@ job_id = int(sys.argv[1])
 # (...)
 ```
 
-### Wrapping a Python script call into a `bash` script
+### Wrap a Python script call into a `bash` script
 
 The commands from above subsection “Running a Python file from a command
 line” can be wrapped into a following `bash` script, named
@@ -722,7 +751,7 @@ where `0` is a value of an argument passed to
 `run_download_data_gps_AWS.sh` (and then to `download_data_gps_AWS.py`
 via `$1`).
 
-### Running multiple `bash` scripts concurrently, in the background
+### Run multiple `bash` scripts concurrently, in the background <a name="run_multiple_bash_scripts_concurrently_in_the_background"/>
 
 The motivation for wrapping up a Python script call (and Anaconda
 environment activation/deactivation) into a one `bash` script is that it
