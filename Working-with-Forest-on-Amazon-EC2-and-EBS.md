@@ -519,6 +519,7 @@ References:
 
 1.  [Install Anaconda on Amazon
     Linux(EC2)](https://devopsmyway.com/install-anaconda-on-amazon-linuxec2/)
+2. [how to specify new environment location for conda create](https://stackoverflow.com/questions/37926940/how-to-specify-new-environment-location-for-conda-create)
 
 Anaconda is a distribution of the Python and R programming languages
 that aims to simplify package management. Among others, Anaconda allows
@@ -663,6 +664,14 @@ conda info -e
 Here, two Anaconda environments are available: `base` (currently active,
 as denoted by `*`) and `forest_main` (not currently active).
 
+Over time and after the installations of several new packages on my Anaconda environment of primary use, I ran out of 8 GB space on the EC2 device within where my Anaconda environment files were stored (`/home/marta/.conda/envs`). As a fix, I deleted that environment and created a new one while fixing its location within EBS volume. The below commands follow reference 2. to create a new environment under the EBS's directory `/dv1-mount-point/marta/` and then create a symlink from that location to where conda expects it (`/home/marta/.conda/envs/`).
+
+```sh
+conda create --prefix /dv1-mount-point/marta/forest_main python=3.8
+ln -s /dv1-mount-point/marta/forest_main /home/marta/.conda/envs/forest_main
+```
+Then `conda activate forest_main` will work just fine. 
+
 # Install `forest` Python library <a name="install_forest_python_library"/>
 
 [Forest](https://github.com/onnela-lab/forest) is a Python library for
@@ -721,7 +730,7 @@ job_id = int(sys.argv[1])
 ### Wrap a Python file run into a bash script <a name="script wrap_a_python_script_call_into_a_bash_script"/>
 
 The commands from the above subsection “Running a Python file from a command
-line” can be wrapped into a following `bash` script, named
+line” can be wrapped into a following bash script, named
 e.g. `run_download_data_gps_AWS.sh`:
 
 ``` sh
@@ -753,28 +762,27 @@ via `$1`).
 
 ### Run multiple bash scripts concurrently in the background <a name="run_multiple_bash_scripts_concurrently_in_the_background"/>
 
-The motivation for wrapping up a Python script call (and Anaconda
-environment activation/deactivation) into a one `bash` script is that it
-allows us to run `run_download_data_gps_AWS.sh` multiple times
-concurrently in the background with a command written in a compact way.
-
-Consider the following command.
+The motivation for wrapping up a Python file run, together with Anaconda
+environment activation/deactivation, into a bash script is that it will
+allow us to run Python file multiple times
+concurrently in the background with one command written in a compact way. To accomplish such task, consider the following command (note it is a long but essentially one line of code). 
 
 ``` sh
-nohup sh run_download_data_gps_AWS.sh 0 & sh run_download_data_gps_AWS.sh 1 & sh run_download_data_gps_AWS.sh 2 & sh run_download_data_gps_AWS.sh 3 & sh run_download_data_gps_AWS.sh 4 & sh run_download_data_gps_AWS.sh 5 & sh run_download_data_gps_AWS.sh 6 & sh run_download_data_gps_AWS.sh 7 & sh run_download_data_gps_AWS.sh 8 & sh run_download_data_gps_AWS.sh 9 & 
+sh run_download_data_gps_AWS.sh 0 & sh run_download_data_gps_AWS.sh 1 & sh run_download_data_gps_AWS.sh 2 & sh run_download_data_gps_AWS.sh 3 & sh run_download_data_gps_AWS.sh 4 & sh run_download_data_gps_AWS.sh 5 & sh run_download_data_gps_AWS.sh 6 & sh run_download_data_gps_AWS.sh 7 & sh run_download_data_gps_AWS.sh 8 & sh run_download_data_gps_AWS.sh 9 & 
+```
+where `&` is used to start multiple background jobs. Then, in my workflow, I'd put the above line of code another bash script named e.g. `run_download_data_gps_MANY_AWS.sh`, and run it via
+
+```sh
+nohup sh run_download_data_gps_MANY_AWS.sh
 ```
 
-where:
-
--   `&` is used to start multiple background jobs,
--   `nohup` ensures that the jobs keep running in the background even
-    after we exit the terminal we used to ssh to EC2 (see reference 1).
+where `nohup` ensures that the jobs keep running in the background even after we exit the terminal we used to run the above. 
 
 The above example launches 10 concurrent background jobs, each with
-a distinct value that is later used to define `job_id` variable value in
+a distinct value that is further used to define `job_id` variable value in
 our `download_data_gps_AWS.py` Python script.
 
-Consider the case where a list of, say, N=100 Beiwe IDs is available.
+To see a potential use case, consider the case where a list of, say, N=100 Beiwe IDs is available.
 The above workflow could be employed in a way that each job processes in
 a loop a subset of 1/10 of N=100 Beiwe IDs using some Python-implemented
 procedure. Here, a non-overlapping subset with 1/10 of N=100 Beiwe ID
