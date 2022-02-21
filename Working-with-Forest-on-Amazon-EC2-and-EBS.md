@@ -28,7 +28,7 @@ Last edited: Feb 20, 2022
     * [Use Anaconda on Linux Instance](#use_anaconda)
 * [Install Forest Python library](#install_forest_python_library)
 * [Run a Python file from multiple concurrent jobs running in the background](#run_a_python_file_from_multiple_concurrent_jobs)
-    * [Wrap a Python script call into a bash script](#wrap_a_python_script_call_into_a_bash_script)
+    * [Wrap a Python file run into a bash script](#wrap_a_python_script_call_into_a_bash_script)
     * [Run multiple bash scripts concurrently in the background](#run_multiple_bash_scripts_concurrently_in_the_background)
 
 # Welcome to the wiki page <a name="welcome_to_the_wiki_page"/>
@@ -718,7 +718,7 @@ job_id = int(sys.argv[1])
 # (...)
 ```
 
-### Wrap a Python script call into a `bash` <a name="script wrap_a_python_script_call_into_a_bash_script"/>
+### Wrap a Python file run into a bash script <a name="script wrap_a_python_script_call_into_a_bash_script"/>
 
 The commands from the above subsection “Running a Python file from a command
 line” can be wrapped into a following `bash` script, named
@@ -751,7 +751,7 @@ where `0` is a value of an argument passed to
 `run_download_data_gps_AWS.sh` (and then to `download_data_gps_AWS.py`
 via `$1`).
 
-### Run multiple `bash` scripts concurrently in the background <a name="run_multiple_bash_scripts_concurrently_in_the_background"/>
+### Run multiple bash scripts concurrently in the background <a name="run_multiple_bash_scripts_concurrently_in_the_background"/>
 
 The motivation for wrapping up a Python script call (and Anaconda
 environment activation/deactivation) into a one `bash` script is that it
