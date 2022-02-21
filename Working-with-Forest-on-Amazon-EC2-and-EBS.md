@@ -664,7 +664,7 @@ conda info -e
 Here, two Anaconda environments are available: `base` (currently active,
 as denoted by `*`) and `forest_main` (not currently active).
 
-Over time and after the installations of several new packages on my Anaconda environment of primary use, I ran out of 8 GB space on the EC2 device within where my Anaconda environment files were stored (`/home/marta/.conda/envs`). As a fix, I deleted that environment and created a new one while fixing its location within EBS volume. The below commands follow reference 2. to create a new environment under the EBS's directory `/dv1-mount-point/marta/` and then create a symlink from that location to where conda expects it (`/home/marta/.conda/envs/`).
+Over time and after the installations of several new packages on my Anaconda environment of primary use, I ran out of 8 GB space on the EC2 device within where my Anaconda environment files were stored (`/home/marta/.conda/envs`). As a fix, I deleted that environment and created a new one while fixing its location within EBS volume. The below commands follow reference 2. to create a new environment under the EBS's directory (here, `/dv1-mount-point/marta/`) and then create a symlink from that location to where conda expects it (here, `/home/marta/.conda/envs/`).
 
 ```sh
 conda create --prefix /dv1-mount-point/marta/forest_main python=3.8
