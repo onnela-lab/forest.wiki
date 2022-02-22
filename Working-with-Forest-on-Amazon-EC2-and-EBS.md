@@ -26,6 +26,7 @@ Last edited: Feb 20, 2022
 * [Install and use Anaconda on Linux instance](#install_and_use_anaconda_on_linux_instance)
     * [Install Anaconda](#install_anaconda)
     * [Use Anaconda on Linux Instance](#use_anaconda)
+    * [Set directories for Anaconda environments and packages installation](#set_directories_for_anaconda_environments_and_packages_installation)
 * [Install Forest Python library](#install_forest_python_library)
 * [Run a Python file from multiple concurrent jobs running in the background](#run_a_python_file_from_multiple_concurrent_jobs)
     * [Wrap a Python file run into a bash script](#wrap_a_python_script_call_into_a_bash_script)
@@ -664,13 +665,47 @@ conda info -e
 Here, two Anaconda environments are available: `base` (currently active,
 as denoted by `*`) and `forest_main` (not currently active).
 
-Over time and after the installations of several new packages on my Anaconda environment of primary use, I ran out of 8 GB space on the EC2 device within where my Anaconda environment files were stored (`/home/marta/.conda/envs`). As a fix, I deleted that environment and created a new one while fixing its location within EBS volume. The below commands follow reference 2. to create a new environment under the EBS's directory (here, `/dv1-mount-point/marta/`) and then create a symlink from that location to where conda expects it (here, `/home/marta/.conda/envs/`).
+### Set directories for Anaconda environments and packages installation <a name="set_directories_for_anaconda_environments_and_packages_installation"/> 
 
+Following the above installation setup, by default, Anaconda installs new packages in `/opt/anaconda/pkgs` and creates new environments within a within user-specific home directory (here, in `/home/marta/.conda/envs` for user `marta`). Both these directories are located in EC2 server files. As new packages get installed, the space on the EC2 (here, 8 GB) may run out. You can look up the default locations for Anaconda environments and packages by typing
 ```sh
-conda create --prefix /dv1-mount-point/marta/forest_main python=3.8
-ln -s /dv1-mount-point/marta/forest_main /home/marta/.conda/envs/forest_main
+conda info
 ```
-Then `conda activate forest_main` will work just fine. 
+```
+# (...)
+       package cache : /opt/anaconda/pkgs
+                          /home/marta/.conda/pkgs
+       envs directories : /home/marta/.conda/envs
+                          /opt/anaconda/envs
+# (...)
+```
+As a fix, for my user `marta` I configured Anaconda `pkgs_dirs` and `envs_dirs` variables to point to (previously created by me) specific directories on EBS volume: 
+```sh
+conda config --add pkgs_dirs '/dv1-mount-point/marta/apps/conda/pkgs'
+conda config --add envs_dirs '/dv1-mount-point/marta/apps/conda/envs'
+```
+After the above, creating new environments and creating new users no longer takes space on EC2. I also see now: 
+```sh
+conda info
+```
+```
+# (...)
+          package cache : /dv1-mount-point/marta/apps/conda/pkgs
+       envs directories : /dv1-mount-point/marta/apps/conda/envs
+                          /home/marta/.conda/envs
+                          /opt/anaconda/envs
+# (...)
+```
+and an environment named `forest_main` created after above setup will yield: 
+```sh
+conda info -e
+```
+```
+# conda environments:
+#
+forest_main              /dv1-mount-point/marta/apps/conda/envs/forest_main
+base                  *  /opt/anaconda
+```
 
 # Install `forest` Python library <a name="install_forest_python_library"/>
 
