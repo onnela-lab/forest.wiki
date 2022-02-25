@@ -104,6 +104,38 @@ The summary statistics that are generated are listed below:
 |     text_reciprocity_outgoing  	|        int      	|     The total number of unique phone numbers that received messages from the subject but didn't reply.                                     	|
 ## Surveys <a name="sur"/>
 
+
+The following variables are created in the "submits_and_deliveries_summary.csv" file. This file will only be generated if the config file and intervention timings file are provided.
+
+|     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
+|---------------------------------------	|--------------	|-------------------------------------------------------------------------------------------------------------	|
+|     survey id                    	|       str     	|     ID of the survey.   
+|     num_surveys                    	|       str     	|     Number of surveys scheduled for delivery to the individual during the period.  
+|     num_complete_surveys                    	|       str     	|     Number of completed surveys scheduled for delivery to the individual during the period.  
+|     avg_time_to_submit                    	|       str     	|     Average time between survey delivery and survey submission.             
+
+
+The following variables are created in the "submits_and_deliveries.csv" file. This file will only be generated if the config file and intervention timings file are provided.
+
+|     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
+|---------------------------------------	|--------------	|-------------------------------------------------------------------------------------------------------------	|
+|     survey id                    	|       str     	|     ID of the survey.   
+|     delivery_time                    	|       str     	|     A scheduled delivery time.
+|     submit_flg                    	|       int     	|     A "submission flag" which distinguishes submissions that are done by the same individual on the same survey.
+|     submit_time                    	|       str     	|     Either the time when the user hit submit or the time when the individual stopped interacting with the survey for that session.
+|     time_to_submit                    	|       str     	|     Time between survey delivery and survey submission.             
+
+
+The following variables are created in a csv file for each survey.
+
+|     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
+|---------------------------------------	|--------------	|-------------------------------------------------------------------------------------------------------------	|
+|     start_time                    	|       str     	|     Time this survey submission was started.        
+|     end_time                    	|       str     	|     Time this survey submission was ended.        
+|     survey_duration                    	|       str     	|     Difference between start and end time. 
+|     question_1, question_2, ...                    	|       str     	|     Responses to each question in the survey.  
+
+
 ## Based on multiple data streams <a name="bom"/>
 
 
