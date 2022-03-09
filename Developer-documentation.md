@@ -17,7 +17,7 @@ Contribute a subpackage (hereafter 'tree')
 * Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/), [The Zen of Python](https://www.python.org/dev/peps/pep-0020/) and [The Elements of Python Style](https://github.com/amontalenti/elements-of-python-style) guidelines
 * Avoid one character names (except with `lambda`, generator expressions, and with unpacking when using `_` as a throwaway character)
 * Use double quotes for strings and use single quotes only to avoid backslashes in the string
-* Alphabetize imports
+* Alphabetize imports within blocks
 * Use parentheses for [continuations](https://github.com/amontalenti/elements-of-python-style#use-parens--for-continuations) and [method chaining](https://github.com/amontalenti/elements-of-python-style#use-parens--for-fluent-apis)
 * Put a line break before a binary operator
 * Use the [logging module](https://docs.python.org/3/library/logging.html) instead of `print()`
@@ -36,6 +36,7 @@ Contribute a subpackage (hereafter 'tree')
   * help build and pass on institutional knowledge, and keep default branch commit history clean
 * Keep PRs small (ideally, under 100 lines of code) to help makes reviews easier and faster
 * Don't open a pull request for a pull request
+* If you [link a PR to an issue using keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue) the issue will be closed automatically when the PR is merged
 
 How to create a PR:
 1. Create a feature branch off the default branch: `git switch -c new-feature develop`
@@ -51,6 +52,10 @@ How to review PR:
 1. [Approve the PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews)
 1. [Squash and merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request) when all concerns are addressed and checks are completed
 1. Delete the feature branch on GitHub
+
+### Issues
+* Assign to the right person
+* Don't close issues until the fix is merged in to the default branch
 
 ## When working on your tree <a name="wwo"/>
 
