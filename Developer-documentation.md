@@ -6,6 +6,30 @@ Contribute a subpackage (hereafter 'tree')
 - [[try / except catches: best practices | Try Except Catches]]
 - [[the logging module|Logging Guidelines]] 
 
+## Quick start
+Clone the repository
+Install Forest in editable mode:
+```shell
+cd forest
+pip install -e .
+```
+Install development tools:
+```shell
+pip install -r requirements.txt
+```
+Run code style checks:
+```shell
+flake8
+```
+Run type hint checks:
+```shell
+mypy -p forest
+```
+Run test suite:
+```shell
+pytest
+```
+
 ## Meta
 * Delete unnecessary code (don't just comment it out)
 * [Write short functions that do one thing only](https://github.com/amontalenti/elements-of-python-style#if-the-implementation-is-hard-to-explain-its-a-bad-idea)
