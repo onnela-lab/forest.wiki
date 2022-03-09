@@ -8,7 +8,7 @@
 * Run type hint checks: `mypy -p forest`
 * Run test suite: `pytest`
 
-## Meta
+## General information
 * [[Naming conventions | Forest Naming Conventions]]
 * [[Exception handling: best practices | Try Except Catches]]
 * [[Logging|Logging Guidelines]]
