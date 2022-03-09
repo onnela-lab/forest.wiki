@@ -36,12 +36,15 @@ Contribute a subpackage (hereafter 'tree')
   * help build and pass on institutional knowledge, and keep default branch commit history clean
 * Keep PRs small (ideally, under 100 lines of code) to help makes reviews easier and faster
 * Don't open a pull request for a pull request
-* If you [link a PR to an issue using keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue) the issue will be closed automatically when the PR is merged
 
 How to create a PR:
 1. Create a feature branch off the default branch: `git switch -c new-feature develop`
 1. Push the new feature branch upstream to GitHub: `git push --set-upstream origin new-feature`
-1. [Create a PR on GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request): select a reviewer and add labels
+1. [Create a PR on GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request):
+   * write a short description
+   * [link to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue) if applicable
+   * select a reviewer to notify
+   * add labels
 1. Push commits to the upstream feature branch to update the PR or respond to reviewer's comments
 1. [Re-request the review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review) after each round of changes
 1. After the PR is merged delete the feature branch in your local repository: `git branch -d new-feature`
