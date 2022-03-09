@@ -1,36 +1,17 @@
 # Information for contributors <a name="ifc"/>
 
-Contribute a subpackage (hereafter 'tree') 
-
-- [[forest naming conventions | Forest Naming Conventions]]
-- [[try / except catches: best practices | Try Except Catches]]
-- [[the logging module|Logging Guidelines]] 
-
 ## Quick start
-Clone the repository
-Install Forest in editable mode:
-```shell
-cd forest
-pip install -e .
-```
-Install development tools:
-```shell
-pip install -r requirements.txt
-```
-Run code style checks:
-```shell
-flake8
-```
-Run type hint checks:
-```shell
-mypy -p forest
-```
-Run test suite:
-```shell
-pytest
-```
+* Change current directory to the top level of your local Forest repository
+* Install Forest in editable mode: `pip install -e .`
+* Install development tools: `pip install -r requirements.txt`
+* Run code style checks: `flake8`
+* Run type hint checks: `mypy -p forest`
+* Run test suite: `pytest`
 
 ## Meta
+* [[Naming conventions | Forest Naming Conventions]]
+* [[Exception handling: best practices | Try Except Catches]]
+* [[Logging|Logging Guidelines]]
 * Delete unnecessary code (don't just comment it out)
 * [Write short functions that do one thing only](https://github.com/amontalenti/elements-of-python-style#if-the-implementation-is-hard-to-explain-its-a-bad-idea)
 * Specify exact version numbers for dependencies (pin your requirements)
@@ -92,13 +73,8 @@ How to review PR:
 * Assign to the right person
 * Don't close issues until the fix is merged in to the default branch
 
-## When working on your tree <a name="wwo"/>
-
+## Trees
 For maximum happiness of the end users, we would like to point you to [[forest naming conventions | Forest Naming Conventions]]. When analyzing digital phenotyping data, we recommend you to use the [[the logging module|Logging Guidelines]] to record what happens (...and what fails...) during analyses. No worries, we have prepared some code snippets for you to use.
 
-## Code review <a name="rev"/>
-
-
-## Tree name <a name="trn"/>
-
+### Tree naming
 When you've finalized your contribution (hereafter 'tree'), you can decide on a name for your tree. Please keep our [[tree naming conventions and reserved trees|Tree Naming conventions]] in mind.
