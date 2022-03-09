@@ -18,20 +18,39 @@ Contribute a subpackage (hereafter 'tree')
 * Avoid one character names (except with `lambda`, generator expressions, and with unpacking when using `_` as a throwaway character)
 * Use double quotes for strings and use single quotes only to avoid backslashes in the string
 * Alphabetize imports
-* Use parens (...) for [continuations](https://github.com/amontalenti/elements-of-python-style#use-parens--for-continuations) and [chaining methods](https://github.com/amontalenti/elements-of-python-style#use-parens--for-fluent-apis)
+* Use parentheses for [continuations](https://github.com/amontalenti/elements-of-python-style#use-parens--for-continuations) and [method chaining](https://github.com/amontalenti/elements-of-python-style#use-parens--for-fluent-apis)
 * Put a line break before a binary operator
 * Use the [logging module](https://docs.python.org/3/library/logging.html) instead of `print()`
 * [Formatting log messages](http://reinout.vanrees.org/weblog/2015/06/05/logging-formatting.html): `logger.info("%s went %s wrong", 42, 'very')`
 * Continue writing code and comments all the way until the end of the line then indent appropriately
 
-## Github <a name="git"/>
+## GitHub <a name="git"/>
 
-First, create a feature branch for your work:
-*instructions here*
-Push to develop
-*instructions here*
-Push to master
-*instructions here*
+* We use the [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+* Use descriptive names for branches
+* Keep branches short-lived to avoid potential merge conflicts
+
+### Pull requests
+* PRs:
+  * are not just peer review but a way to communicate and learn about the code base
+  * help build and pass on institutional knowledge, and keep default branch commit history clean
+* Keep PRs small (ideally, under 100 lines of code) to help makes reviews easier and faster
+* Don't open a pull request for a pull request
+
+How to create a PR:
+1. Create a feature branch off the default branch: `git switch -c new-feature develop`
+1. Push the new feature branch upstream to GitHub: `git push --set-upstream origin new-feature`
+1. [Create a PR on GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request): select a reviewer and add labels
+1. Push commits to the upstream feature branch to update the PR or respond to reviewer's comments
+1. [Re-request the review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review) after each round of changes
+1. After the PR is merged delete the feature branch in your local repository: `git branch -d new-feature`
+
+How to review PR:
+1. [Comment on proposed changes](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request)
+1. Resolve conversations when changes are addressed (either in code or comments)
+1. [Approve the PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews)
+1. [Squash and merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request) when all concerns are addressed and checks are completed
+1. Delete the feature branch on GitHub
 
 ## When working on your tree <a name="wwo"/>
 
