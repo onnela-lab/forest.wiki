@@ -78,3 +78,9 @@ For maximum happiness of the end users, we would like to point you to [[forest n
 
 ### Tree naming
 When you've finalized your contribution (hereafter 'tree'), you can decide on a name for your tree. Please keep our [[tree naming conventions and reserved trees|Tree Naming conventions]] in mind.
+
+## External resources
+* [Best Practices for Scientific Computing](https://doi.org/10.1371/journal.pbio.1001745)
+* [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510)
+* [Ten simple rules on writing clean and reliable open-source scientific software](https://doi.org/10.1371/journal.pcbi.1009481)
+
