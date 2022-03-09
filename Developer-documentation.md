@@ -26,7 +26,14 @@ Contribute a subpackage (hereafter 'tree')
 
 ## GitHub <a name="git"/>
 
-* We use the [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+Development workflow:
+1. open an issue
+1. create a pull request
+1. merge pull request
+1. close issue
+
+### Branches
+* Follow the [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) for managing branches
 * Use descriptive names for branches
 * Keep branches short-lived to avoid potential merge conflicts
 
@@ -57,6 +64,7 @@ How to review PR:
 1. Delete the feature branch on GitHub
 
 ### Issues
+* Use the bug report issue template to report bugs
 * Assign to the right person
 * Don't close issues until the fix is merged in to the default branch
 
