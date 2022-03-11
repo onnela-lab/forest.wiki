@@ -19,7 +19,7 @@
 * Write tests for all new code
 
 ## Python
-* Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/), [The Zen of Python](https://www.python.org/dev/peps/pep-0020/) and [The Elements of Python Style](https://github.com/amontalenti/elements-of-python-style) guidelines
+* Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/), [The Zen of Python](https://www.python.org/dev/peps/pep-0020/), [Google style guide for docstrings](https://google.github.io/styleguide/pyguide.html#s3.8.1-comments-in-doc-strings), and [The Elements of Python Style](https://github.com/amontalenti/elements-of-python-style) guidelines
 * Avoid one character names (except with `lambda`, generator expressions, and with unpacking when using `_` as a throwaway character)
 * Use double quotes for strings and use single quotes only to avoid backslashes in the string
 * Alphabetize imports within blocks
