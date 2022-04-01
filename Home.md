@@ -31,6 +31,7 @@ Forest structure is based in subpackages, or *trees*, each of which addresses a 
 - **Willow**: [[documentation here | Willow documentation]]
   - Call log and text log summary statistics 
   - Input: call/text log ([[from Android phones only|https://github.com/onnela-lab/beiwe/wiki/Passive-Data#Phone_Call_Log_Data_Android_Only]])
+  - Current maintainer: Patrick Emedom-Nnamdi
 - **Poplar**: [[documentation here |Poplar documentation]] and [[example code here |Poplar example code]]
   - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
 - **Sycamore**: [[documentation here | Sycamore documentation]]  
