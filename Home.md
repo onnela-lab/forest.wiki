@@ -155,7 +155,11 @@ The following variables are created in the "answers_summary.csv" file. This file
 |     survey id                    	|       str     	|     ID of the survey.   
 |     beiwe_id                    	|       str     	|     The participant's Beiwe ID
 |     question id                    	|       str     	|     The ID of the question for this line.
-|     question id                    	|       str     	|     The ID of the question for this line.
+|     num_answers                    	|       int     	|     The number of times in the given data the answer is answered.
+|     average_time_to_answer                    	|       float     	|     The average number of seconds the user takes to answer the question.
+|     average_number_of_answers                    	|       float     	|     Average number of answers selected for a question. This indicated if a user changed an answer before submitting it.
+|     most_common_answer                    	|       str     	|     A user's most common answer to a question.
+
 
 
 
