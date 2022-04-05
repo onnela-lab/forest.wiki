@@ -106,14 +106,14 @@ The summary statistics that are generated are listed below:
 ## Surveys <a name="sur"/>
 
 
-The following variables are created in the "submits_and_deliveries_summary.csv" file. This file will only be generated if the config file and intervention timings file are provided.
+The following variables are created in the "submits_summary.csv" file. This file will only be generated if the config file and intervention timings file are provided.
 
 |     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
 |---------------------------------------	|--------------	|-------------------------------------------------------------------------------------------------------------	|
 |     survey id                    	|       str     	|     ID of the survey.   
 |     num_surveys                    	|       str     	|     Number of surveys scheduled for delivery to the individual during the period.  
 |     num_complete_surveys                    	|       str     	|     Number of completed surveys scheduled for delivery to the individual during the period.  
-|     avg_time_to_submit                    	|       str     	|     Average time between survey delivery and survey submission.             
+|     avg_time_to_submit                    	|       str     	|     Average time between survey delivery and survey submission, in seconds, in survey responses where a survey_timings file was available.            
 
 
 The following variables are created in the "submits_and_deliveries.csv" file. This file will only be generated if the config file and intervention timings file are provided.
@@ -124,7 +124,7 @@ The following variables are created in the "submits_and_deliveries.csv" file. Th
 |     delivery_time                    	|       str     	|     A scheduled delivery time.
 |     submit_flg                    	|       int     	|     A "submission flag" which distinguishes submissions that are done by the same individual on the same survey.
 |     submit_time                    	|       str     	|     Either the time when the user hit submit or the time when the individual stopped interacting with the survey for that session.
-|     time_to_submit                    	|       str     	|     Time between survey delivery and survey submission.             
+|     time_to_submit                    	|       str     	|     Time between survey delivery and survey submission, in seconds (for responses where a survey_timings file was available).             
 
 
 The following variables are created in a csv file for each survey.
@@ -133,7 +133,7 @@ The following variables are created in a csv file for each survey.
 |---------------------------------------	|--------------	|-------------------------------------------------------------------------------------------------------------	|
 |     start_time                    	|       str     	|     Time this survey submission was started.        
 |     end_time                    	|       str     	|     Time this survey submission was ended.        
-|     survey_duration                    	|       str     	|     Difference between start and end time. 
+|     survey_duration                    	|       str     	|     Difference between start and end time, in seconds (for surveys where a survey_timings file was available). 
 |     question_1, question_2, ...                    	|       str     	|     Responses to each question in the survey.  
 
 
