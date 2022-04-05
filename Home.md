@@ -36,7 +36,7 @@ Forest structure is based in subpackages, or *trees*, each of which addresses a 
   - Various common functions for data preparation, mainly used by other trees (e.g. time zone conversion, reading/writing)
 - **Sycamore**: [[documentation here | Sycamore documentation]]  
   - Survey data summary statistics and preprocessed data
-  - input: survey_timings data
+  - input: survey_timings and survey_answers data
   - Current maintainer: Zachary Clement
 
 # Expected input data <a name="eip"/>
