@@ -109,6 +109,7 @@ The summary statistics that are generated are listed below:
 |     text_reciprocity_outgoing  	|        int      	|     The total number of unique phone numbers that received messages from the subject but didn't reply.                                     	|
 ## Surveys <a name="sur"/>
 
+### Note: For best performance with Sycamore, do not change survey questions and answer after the study period has started. 
 
 The following variables are created in the "submits_summary.csv" file. This file will only be generated if the config file and intervention timings file are provided.
 
