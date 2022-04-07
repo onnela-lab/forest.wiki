@@ -126,8 +126,8 @@ The following variables are created in the "submits_and_deliveries.csv" file. Th
 |     Variable                          	|     Type     	|     Description of Variable                                                                                 	|
 |---------------------------------------	|--------------	|-------------------------------------------------------------------------------------------------------------	|
 |     survey id                    	|       str     	|     ID of the survey.   
-|     delivery_time                    	|       str     	|     A scheduled delivery time.
-|     submit_flg                    	|       int     	|     A "submission flag" which distinguishes submissions that are done by the same individual on the same survey.
+|     delivery_time                    	|       str     	|     A scheduled delivery time. If surveys are weekly, delivery times will be generated for each week between start_date and end_date.
+|     submit_flg                    	|       int     	|     Whether a survey was submitted between this delivery time and the next delivery time. 
 |     submit_time                    	|       str     	|     Either the time when the user hit submit or the time when the individual stopped interacting with the survey for that session.
 |     time_to_submit                    	|       str     	|     Time between survey delivery and survey submission, in seconds (for responses where a survey_timings file was available). 
 
