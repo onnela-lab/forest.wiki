@@ -10,7 +10,7 @@ Use `sycamore` to process and analyze Beiwe survey data.
 
 User-facing functions can be imported directly from sycamore:
 
-`from forest.sycamore import sycamore_stats_main`  
+`from forest.sycamore import compute_survey_stats`  
 `from forest.sycamore import aggregate_surveys_config` 
 `from forest.sycamore import survey_submits`
 `from forest.sycamore import survey_submits_no_config`
@@ -101,21 +101,21 @@ Methods are designed for use on the `survey_timings` data from the Beiwe app.
 
 ___
 ## Functions  
-1.  [`sycamore.base.survey_stats_main`](#1-sycamorebasesurvey_stats_main)
+1.  [`sycamore.base.compute_survey_stats`](#1-sycamorebasecompute_survey_stats)
 2.  [`sycamore.common.aggregate_surveys_config`](#2-sycamorecommonaggregate_surveys_config)
 3.  [`sycamore.submits.survey_submits`](#3-sycamoresubmitssurvey_submits)
 4.  [`sycamore.submits.survey_submits_no_config`](#4-sycamoresubmitssurvey_submits_no_config)
 5.  [`sycamore.responses.agg_changed_answers_summary`](#5-sycamoreresponsesagg_changed_answers_summary)
 
 ___
-## 1. `sycamore.base.survey_stats_main` 
+## 1. `sycamore.base.compute_survey_stats` 
 
-survey_stats_main runs aggregate_surveys_config, survey_submits, survey_submits_no_config, and agg_changed_answers_summary, and writes their output to csv files
+compute_survey_stats runs aggregate_surveys_config, survey_submits, survey_submits_no_config, and agg_changed_answers_summary, and writes their output to csv files
 
 
 *Example (without config file)*    
 ```
-from forest.sycamore import survey_stats_main
+from forest.sycamore import compute_survey_stats
 
 study_dir = path/to/data  
 output_dir = path/to/output
@@ -124,7 +124,7 @@ time_start = start time
 time_end = end time  
 study_tz = Timezone of study (if not defined, defaults to 'UTC')
 
-sycamore_main.survey_stats_main(
+compute_survey_stats(
     study_dir, output_dir, study_tz, beiwe_ids, time_start=time_start, 
     time_end = time_end
 )
@@ -141,7 +141,7 @@ time_start = start time
 time_end = end time  
 study_tz = Timezone of study (if not defined, defaults to 'UTC')
 
-sycamore_main.survey_stats_main(
+compute_survey_stats(
     study_dir, output_dir, study_tz, beiwe_ids, time_start=time_start, 
     time_end=time_end, config_path, interventions_path
 )
